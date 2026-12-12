@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "fantasy_feudalism:block/trachyte",
+    "up": "fantasy_feudalism:block/trachyte",
+    "north": "fantasy_feudalism:block/trachyte",
+    "east": "fantasy_feudalism:block/trachyte",
+    "south": "fantasy_feudalism:block/trachyte",
+    "west": "fantasy_feudalism:block/trachyte",
+    "particle": "fantasy_feudalism:block/trachyte"
+  },
+  "render_type": "solid"
+}

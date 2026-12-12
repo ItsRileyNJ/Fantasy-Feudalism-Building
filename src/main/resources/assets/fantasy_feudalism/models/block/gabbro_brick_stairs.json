@@ -1,0 +1,10 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "particle": "fantasy_feudalism:block/gabbro_bricks",
+    "bottom": "fantasy_feudalism:block/gabbro_bricks",
+    "top": "fantasy_feudalism:block/gabbro_bricks",
+    "side": "fantasy_feudalism:block/gabbro_bricks"
+  },
+  "render_type": "solid"
+}

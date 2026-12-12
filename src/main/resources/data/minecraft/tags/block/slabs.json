@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "fantasy_feudalism:mossy_top_gabbro_brick_slabs",
+    "fantasy_feudalism:mossy_gabbro_brick_slabs",
+    "fantasy_feudalism:mossy_cracked_gabbro_brick_slabs",
+    "fantasy_feudalism:cracked_gabbro_brick_slabs",
+    "fantasy_feudalism:gabbro_brick_slabs",
+    "fantasy_feudalism:mossy_top_trachyte_brick_slabs",
+    "fantasy_feudalism:dark_gravel_slabs",
+    "fantasy_feudalism:gravel_slabs",
+    "fantasy_feudalism:cracked_trachyte_brick_slabs",
+    "fantasy_feudalism:mossy_trachyte_brick_slabs",
+    "fantasy_feudalism:trachyte_brick_slabs",
+    "fantasy_feudalism:mossy_top_cracked_reinforced_slabs",
+    "fantasy_feudalism:eroded_reinforced_stone_brick_slabs",
+    "fantasy_feudalism:cracked_mossy_reinforced_stone_brick_slabs",
+    "fantasy_feudalism:cracked_reinforced_stone_brick_slabs",
+    "fantasy_feudalism:mossy_reinforced_stone_brick_slabs",
+    "fantasy_feudalism:reinforced_stone_brick_slabs"
+  ]
+}

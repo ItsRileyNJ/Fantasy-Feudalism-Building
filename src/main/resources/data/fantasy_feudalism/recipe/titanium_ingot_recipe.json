@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "fantasy_feudalism:titanium_nugget"
+    }
+  },
+  "result": {
+    "id": "fantasy_feudalism:titanium_ingot",
+    "count": 1
+  }
+}

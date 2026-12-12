@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "fantasy_feudalism:blocks/mossy_top_cracked_reinforced_stone_bricks",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fantasy_feudalism:mossy_top_cracked_reinforced_stone_bricks"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "fantasy_feudalism:block/cracked_reinforced_bricks_new3",
+    "up": "fantasy_feudalism:block/cracked_reinforced_bricks_new3",
+    "north": "fantasy_feudalism:block/cracked_reinforced_bricks_new3",
+    "east": "fantasy_feudalism:block/cracked_reinforced_bricks_new3",
+    "south": "fantasy_feudalism:block/cracked_reinforced_bricks_new3",
+    "west": "fantasy_feudalism:block/cracked_reinforced_bricks_new3",
+    "particle": "fantasy_feudalism:block/cracked_reinforced_bricks_new3"
+  },
+  "render_type": "solid"
+}

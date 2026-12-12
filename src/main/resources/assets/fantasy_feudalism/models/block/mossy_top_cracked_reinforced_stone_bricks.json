@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new",
+    "up": "minecraft:block/moss_block",
+    "north": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new",
+    "east": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new",
+    "south": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new",
+    "west": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new",
+    "particle": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new"
+  },
+  "render_type": "solid"
+}

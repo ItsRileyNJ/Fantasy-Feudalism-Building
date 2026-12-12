@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "reinforcedstones",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "fantasy_feudalism:cracked_reinforced_stone_bricks"
+    },
+    {
+      "item": "minecraft:moss_block"
+    }
+  ],
+  "result": {
+    "id": "fantasy_feudalism:mossy_top_cracked_reinforced_stone_bricks",
+    "count": 1
+  }
+}

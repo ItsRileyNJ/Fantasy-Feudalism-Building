@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "b"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:moss_carpet"
+    },
+    "b": {
+      "item": "fantasy_feudalism:trachyte_bricks"
+    }
+  },
+  "result": {
+    "id": "fantasy_feudalism:mossy_top_trachyte_bricks",
+    "count": 1
+  }
+}

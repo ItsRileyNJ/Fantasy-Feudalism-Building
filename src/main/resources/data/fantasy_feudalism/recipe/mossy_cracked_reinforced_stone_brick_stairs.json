@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "reinforcedstones",
+  "ingredient": {
+    "item": "fantasy_feudalism:cracked_mossy_reinforced_bricks"
+  },
+  "result": {
+    "id": "fantasy_feudalism:cracked_mossy_reinforced_stone_brick_stairs",
+    "count": 1
+  }
+}

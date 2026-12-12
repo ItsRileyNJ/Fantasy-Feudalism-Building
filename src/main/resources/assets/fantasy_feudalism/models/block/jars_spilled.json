@@ -1,0 +1,9 @@
+{
+  "parent": "fantasy_feudalism:custom/jars_2",
+  "textures": {
+    "all": "fantasy_feudalism:block/jars_2_texture",
+    "particle": "minecraft:block/glass",
+    "0": "fantasy_feudalism:block/jars_2_texture"
+  },
+  "render_type": "cutout_mipped"
+}

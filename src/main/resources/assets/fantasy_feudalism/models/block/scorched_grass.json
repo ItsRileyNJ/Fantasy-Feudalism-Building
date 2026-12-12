@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "fantasy_feudalism:block/scorched_grass_bottom",
+    "up": "fantasy_feudalism:block/scorched_grass_top",
+    "north": "fantasy_feudalism:block/scorched_grass_side",
+    "east": "fantasy_feudalism:block/scorched_grass_side",
+    "south": "fantasy_feudalism:block/scorched_grass_side",
+    "west": "fantasy_feudalism:block/scorched_grass_side",
+    "particle": "fantasy_feudalism:block/scorched_grass_bottom"
+  },
+  "render_type": "solid"
+}

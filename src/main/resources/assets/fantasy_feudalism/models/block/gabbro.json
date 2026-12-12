@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "fantasy_feudalism:block/gabbro",
+    "up": "fantasy_feudalism:block/gabbro",
+    "north": "fantasy_feudalism:block/gabbro",
+    "east": "fantasy_feudalism:block/gabbro",
+    "south": "fantasy_feudalism:block/gabbro",
+    "west": "fantasy_feudalism:block/gabbro",
+    "particle": "fantasy_feudalism:block/gabbro"
+  },
+  "render_type": "solid"
+}

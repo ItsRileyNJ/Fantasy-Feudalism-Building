@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "fantasy_feudalism:reinforced_stone_bricks"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    }
+  ],
+  "result": {
+    "id": "fantasy_feudalism:mossy_reinforced_brick",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/wall_inventory",
+  "textures": {
+    "wall": "fantasy_feudalism:block/cracked_reinforced_bricks_new3",
+    "particle": "fantasy_feudalism:block/cracked_reinforced_bricks_new3"
+  },
+  "render_type": "solid"
+}

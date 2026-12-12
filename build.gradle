@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'com.fantasyfeudalism.building'
+version = '1.2.1'
+base { archivesName = 'fantasy_feudalism' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.268'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        fantasy_feudalism { sourceSet sourceSets.main }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+tasks.named('jar') {
+    archiveClassifier = 'neoforge-1.21.1'
+}

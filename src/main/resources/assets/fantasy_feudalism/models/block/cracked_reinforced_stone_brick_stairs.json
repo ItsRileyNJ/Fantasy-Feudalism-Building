@@ -1,0 +1,10 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "particle": "fantasy_feudalism:block/cracked_reinforced_bricks_new2",
+    "bottom": "fantasy_feudalism:block/cracked_reinforced_bricks_new2",
+    "top": "fantasy_feudalism:block/cracked_reinforced_bricks_new2",
+    "side": "fantasy_feudalism:block/cracked_reinforced_bricks_new2"
+  },
+  "render_type": "solid"
+}

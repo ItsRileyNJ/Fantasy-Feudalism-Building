@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Not specified"
+
+[[mods]]
+modId="fantasy_feudalism"
+version="1.0.0"
+displayName="Fantasy Feudalism"
+displayURL="https://github.com/ItsRileyNJ/Fantasy-Feudalism-Building"
+credits="Created using mod maker MCreator - https://mcreator.net/about"
+authors="Mattie Anne, MCreator"
+
+
+[[dependencies.fantasy_feudalism]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.268,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.fantasy_feudalism]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="AFTER"
+    side="BOTH"

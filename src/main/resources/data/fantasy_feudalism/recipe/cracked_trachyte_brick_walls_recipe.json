@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fantasy_feudalism:cracked_trachyte_bricks"
+  },
+  "result": {
+    "id": "fantasy_feudalism:cracked_trachyte_walls",
+    "count": 2
+  }
+}

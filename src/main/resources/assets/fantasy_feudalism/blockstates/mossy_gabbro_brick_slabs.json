@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fantasy_feudalism:block/mossy_gabbro_brick_slabs"
+    },
+    "type=top": {
+      "model": "fantasy_feudalism:block/mossy_gabbro_brick_slabs_top"
+    },
+    "type=double": {
+      "model": "fantasy_feudalism:block/mossy_gabbro_brick_slabs_full"
+    }
+  }
+}

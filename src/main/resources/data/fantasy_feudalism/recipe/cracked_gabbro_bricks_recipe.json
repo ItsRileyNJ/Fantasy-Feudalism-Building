@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fantasy_feudalism:gabbro_bricks"
+  },
+  "result": {
+    "id": "fantasy_feudalism:cracked_gabbro_bricks",
+    "count": 1
+  }
+}

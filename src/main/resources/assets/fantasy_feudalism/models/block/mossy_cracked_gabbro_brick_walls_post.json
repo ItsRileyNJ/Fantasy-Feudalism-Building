@@ -1,0 +1,8 @@
+{
+  "parent": "block/template_wall_post",
+  "textures": {
+    "wall": "fantasy_feudalism:block/mossy_cracked_gabbro_bricks",
+    "particle": "fantasy_feudalism:block/mossy_cracked_gabbro_bricks"
+  },
+  "render_type": "solid"
+}

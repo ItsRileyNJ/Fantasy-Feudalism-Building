@@ -1,0 +1,9 @@
+{
+  "parent": "fantasy_feudalism:custom/carpet",
+  "textures": {
+    "all": "minecraft:block/gravel",
+    "particle": "minecraft:block/gravel",
+    "wool": "minecraft:block/gravel"
+  },
+  "render_type": "solid"
+}

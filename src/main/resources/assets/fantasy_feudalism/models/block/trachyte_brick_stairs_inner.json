@@ -1,0 +1,10 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "fantasy_feudalism:block/trachyte_bricks_2",
+    "bottom": "fantasy_feudalism:block/trachyte_bricks_2",
+    "top": "fantasy_feudalism:block/trachyte_bricks_2",
+    "side": "fantasy_feudalism:block/trachyte_bricks_2"
+  },
+  "render_type": "solid"
+}

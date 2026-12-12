@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "fantasy_feudalism:item/chisel_and_tongs_item_texture"
+  },
+  "render_type": "translucent"
+}

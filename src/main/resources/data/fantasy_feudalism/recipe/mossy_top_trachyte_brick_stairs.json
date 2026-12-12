@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:moss_carpet"
+    },
+    {
+      "item": "fantasy_feudalism:trachyte_brick_stairs"
+    }
+  ],
+  "result": {
+    "id": "fantasy_feudalism:mossy_top_trachyte_stairs",
+    "count": 1
+  }
+}

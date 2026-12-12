@@ -1,0 +1,9 @@
+{
+  "parent": "fantasy_feudalism:custom/chisel_and_tongs",
+  "textures": {
+    "all": "fantasy_feudalism:block/chisel_and_tongs_texture",
+    "particle": "minecraft:block/spruce_planks",
+    "0": "fantasy_feudalism:block/chisel_and_tongs_texture"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks",
+    "up": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks",
+    "north": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks",
+    "east": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks",
+    "south": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks",
+    "west": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks",
+    "particle": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks"
+  },
+  "render_type": "solid"
+}

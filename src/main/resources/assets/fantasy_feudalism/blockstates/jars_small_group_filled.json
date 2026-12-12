@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fantasy_feudalism:block/jars_small_group_filled"
+    },
+    "facing=east": {
+      "model": "fantasy_feudalism:block/jars_small_group_filled",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fantasy_feudalism:block/jars_small_group_filled",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fantasy_feudalism:block/jars_small_group_filled",
+      "y": 270
+    }
+  }
+}

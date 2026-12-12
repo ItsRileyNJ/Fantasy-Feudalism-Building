@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:stonecutting",
+  "group": "reinforcedstones",
+  "ingredient": {
+    "item": "fantasy_feudalism:reinforced_stone_bricks"
+  },
+  "result": {
+    "id": "fantasy_feudalism:reinforced_stone_brick_stairs",
+    "count": 1
+  }
+}

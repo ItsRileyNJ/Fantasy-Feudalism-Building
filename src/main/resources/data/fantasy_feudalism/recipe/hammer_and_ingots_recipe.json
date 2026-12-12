@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa ",
+    "aab",
+    "aac"
+  ],
+  "key": {
+    "a": {
+      "item": "fantasy_feudalism:titanium_ingot"
+    },
+    "b": {
+      "item": "minecraft:iron_ingot"
+    },
+    "c": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "fantasy_feudalism:hammer_and_ingots",
+    "count": 1
+  }
+}

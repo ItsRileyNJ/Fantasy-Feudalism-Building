@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "reinforcedstones",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:cracked_stone_bricks"
+    },
+    {
+      "item": "minecraft:cracked_stone_bricks"
+    },
+    {
+      "item": "minecraft:cracked_stone_bricks"
+    },
+    {
+      "item": "minecraft:cracked_stone_bricks"
+    }
+  ],
+  "result": {
+    "id": "fantasy_feudalism:cracked_reinforced_stone_bricks",
+    "count": 4
+  }
+}

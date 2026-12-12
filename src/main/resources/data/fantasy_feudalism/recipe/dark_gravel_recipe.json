@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "a  ",
+    "aa ",
+    "aab"
+  ],
+  "key": {
+    "a": {
+      "item": "fantasy_feudalism:dark_gravel"
+    },
+    "b": {
+      "item": "minecraft:gravel"
+    }
+  },
+  "result": {
+    "id": "fantasy_feudalism:dark_gravel_stairs",
+    "count": 6
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ab"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "b": {
+      "item": "fantasy_feudalism:gabbro_bricks"
+    }
+  },
+  "result": {
+    "id": "fantasy_feudalism:mossy_gabbro_bricks",
+    "count": 1
+  }
+}

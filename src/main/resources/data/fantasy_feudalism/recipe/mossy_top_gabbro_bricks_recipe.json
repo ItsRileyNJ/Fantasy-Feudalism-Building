@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ab"
+  ],
+  "key": {
+    "a": {
+      "item": "fantasy_feudalism:mossy_gabbro_bricks"
+    },
+    "b": {
+      "item": "minecraft:moss_carpet"
+    }
+  },
+  "result": {
+    "id": "fantasy_feudalism:mossy_top_gabbro_bricks",
+    "count": 1
+  }
+}

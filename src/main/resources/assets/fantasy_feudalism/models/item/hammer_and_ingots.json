@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "fantasy_feudalism:item/hammer_and_ingots_item_texture"
+  },
+  "render_type": "translucent"
+}

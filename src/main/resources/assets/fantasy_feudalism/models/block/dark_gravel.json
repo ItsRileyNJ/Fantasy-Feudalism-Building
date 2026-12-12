@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "fantasy_feudalism:block/dark_gravel",
+    "up": "fantasy_feudalism:block/dark_gravel",
+    "north": "fantasy_feudalism:block/dark_gravel",
+    "east": "fantasy_feudalism:block/dark_gravel",
+    "south": "fantasy_feudalism:block/dark_gravel",
+    "west": "fantasy_feudalism:block/dark_gravel",
+    "particle": "fantasy_feudalism:block/dark_gravel"
+  },
+  "render_type": "solid"
+}

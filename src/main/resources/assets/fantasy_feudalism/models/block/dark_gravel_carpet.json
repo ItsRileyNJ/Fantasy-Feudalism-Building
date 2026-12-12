@@ -1,0 +1,9 @@
+{
+  "parent": "fantasy_feudalism:custom/carpet_2",
+  "textures": {
+    "all": "fantasy_feudalism:block/dark_gravel",
+    "particle": "fantasy_feudalism:block/dark_gravel",
+    "wool": "fantasy_feudalism:block/dark_gravel"
+  },
+  "render_type": "solid"
+}
