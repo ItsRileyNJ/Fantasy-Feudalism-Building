@@ -1,0 +1,31 @@
+# Fantasy Feudalism Building
+
+Standalone Java 21 project for Minecraft 1.21.1 and NeoForge 21.1.268.
+Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM to JDK 21.
+
+| Task | Windows | Linux or macOS |
+| --- | --- | --- |
+| Build | `gradlew.bat build` | `./gradlew build` |
+| Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
+| Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
+
+The output is `build/libs/fantasy_feudalism-1.2.1-neoforge-1.21.1.jar`.
+Replace the old JAR on the client and server. Both versions use the mod ID
+`fantasy_feudalism`, so install only one copy. The original release filename
+uses 1.2.1 and its in-game metadata reports 1.0.0. Both are preserved here.
+
+## Compatibility checks
+
+Before upgrading a live world, load a backup with existing builds and inventories.
+
+- Check stair corners, wall connections, slabs, gravel carpets and the facing of existing jars.
+- Place small and large jar groups repeatedly. Each group has an even chance of appearing filled. Check the hitboxes after rotation.
+- Check titanium tool mining, durability and repair, armor appearance, crafting, drops and creative tab order.
+- Compare dark gravel and trachyte in newly generated chunks with the same seed and world settings.
+
+## Source layout
+
+The original workspace and release provided the models, textures, shapes and gameplay settings.
+The registries live in `init`. Shared block properties are in `block/Masonry.java`.
+Individual decorations keep their own collision shapes. The titanium tool tiers intentionally
+use different harvest restrictions. The original unbreakable masonry variants are preserved.
