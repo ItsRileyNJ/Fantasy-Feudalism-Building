@@ -9,9 +9,16 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.2-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.3-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
 `fantasy_feudalism`, so install only one copy.
+
+## Dark Gravel
+
+Starting in 1.2.3, Dark Gravel uses the same underground vein settings as vanilla
+Overworld gravel in fresh chunks. Each chunk gets 14 attempts across the full
+build height with a vein size of 33. Deposits replace Overworld base stone,
+leaving existing gravel intact. Surface gravel and riverbeds are unchanged.
 
 ## Gabbro
 
