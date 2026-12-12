@@ -9,10 +9,16 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.1-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.2-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
-`fantasy_feudalism`, so install only one copy. The original release filename
-uses 1.2.1 and its in-game metadata reports 1.0.0. Both are preserved here.
+`fantasy_feudalism`, so install only one copy.
+
+## Gabbro
+
+Starting in 1.2.2, newly generated Overworld chunks get five placement attempts
+per chunk. Vein origins are uniformly distributed from Y -64 through Y 16,
+with a vein size of 40. Gabbro can replace stone and deepslate.
+Existing chunks are unchanged.
 
 ## Compatibility checks
 
