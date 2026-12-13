@@ -1,10 +1,10 @@
 {
-  "parent": "block/outer_stairs",
+  "parent": "fantasy_feudalism:block/template_moss_edge_outer_stairs",
   "textures": {
     "particle": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks",
     "bottom": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks",
     "top": "minecraft:block/moss_block",
-    "side": "fantasy_feudalism:block/mossy_cracked_trachyte_bricks"
+    "side": "fantasy_feudalism:block/mossy_top_trachyte_bricks"
   },
   "render_type": "solid"
 }

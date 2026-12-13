@@ -55,116 +55,116 @@
       "uvlock": true
     },
     "facing=east,half=top,shape=straight": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inverted",
       "x": 180,
       "uvlock": true
     },
     "facing=west,half=top,shape=straight": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inverted",
       "x": 180,
       "y": 180,
       "uvlock": true
     },
     "facing=south,half=top,shape=straight": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inverted",
       "x": 180,
       "y": 90,
       "uvlock": true
     },
     "facing=north,half=top,shape=straight": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inverted",
       "x": 180,
       "y": 270,
       "uvlock": true
     },
     "facing=east,half=top,shape=outer_right": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer_inverted",
       "x": 180,
       "y": 90,
       "uvlock": true
     },
     "facing=west,half=top,shape=outer_right": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer_inverted",
       "x": 180,
       "y": 270,
       "uvlock": true
     },
     "facing=south,half=top,shape=outer_right": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer_inverted",
       "x": 180,
       "y": 180,
       "uvlock": true
     },
     "facing=north,half=top,shape=outer_right": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer_inverted",
       "x": 180,
       "uvlock": true
     },
     "facing=east,half=top,shape=outer_left": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer_inverted",
       "x": 180,
       "uvlock": true
     },
     "facing=west,half=top,shape=outer_left": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer_inverted",
       "x": 180,
       "y": 180,
       "uvlock": true
     },
     "facing=south,half=top,shape=outer_left": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer_inverted",
       "x": 180,
       "y": 90,
       "uvlock": true
     },
     "facing=north,half=top,shape=outer_left": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_outer_inverted",
       "x": 180,
       "y": 270,
       "uvlock": true
     },
     "facing=east,half=top,shape=inner_right": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner_inverted",
       "x": 180,
       "y": 90,
       "uvlock": true
     },
     "facing=west,half=top,shape=inner_right": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner_inverted",
       "x": 180,
       "y": 270,
       "uvlock": true
     },
     "facing=south,half=top,shape=inner_right": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner_inverted",
       "x": 180,
       "y": 180,
       "uvlock": true
     },
     "facing=north,half=top,shape=inner_right": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner_inverted",
       "x": 180,
       "uvlock": true
     },
     "facing=east,half=top,shape=inner_left": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner_inverted",
       "x": 180,
       "uvlock": true
     },
     "facing=west,half=top,shape=inner_left": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner_inverted",
       "x": 180,
       "y": 180,
       "uvlock": true
     },
     "facing=south,half=top,shape=inner_left": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner_inverted",
       "x": 180,
       "y": 90,
       "uvlock": true
     },
     "facing=north,half=top,shape=inner_left": {
-      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner",
+      "model": "fantasy_feudalism:block/mossy_top_gabbro_brick_stairs_inner_inverted",
       "x": 180,
       "y": 270,
       "uvlock": true

@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.fantasyfeudalism.building'
-version = '1.2.7'
+version = '1.2.8'
 base { archivesName = 'fantasy_feudalism' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
