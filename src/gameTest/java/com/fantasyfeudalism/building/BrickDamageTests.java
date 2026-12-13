@@ -23,6 +23,28 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class BrickDamageTests {
     @GameTest(template = "empty")
+    public static void damageDoesNotLoadChunks(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 2, 3)).offset(16384, 0, 0);
+        h.assertFalse(level.hasChunkAt(pos), "Expected unloaded test position");
+        var old = BrickDamage.PROJECTILES.get();
+        try {
+            var shot = new Snowball(net.minecraft.world.entity.EntityType.SNOWBALL, level);
+            BrickDamage.PROJECTILES.set(List.of("minecraft:snowball"));
+            EventHooks.onProjectileImpact(shot, new BlockHitResult(pos.getCenter(), Direction.UP, pos, false));
+            var blast = new Explosion(level, shot, pos.getX(), pos.getY(), pos.getZ(),
+                    2, false, Explosion.BlockInteraction.DESTROY, List.of(pos, pos.east()));
+            EventHooks.onExplosionDetonate(level, blast, new java.util.ArrayList<>(), 4);
+            BrickDamage.PROJECTILES.set(List.of());
+            EventHooks.onExplosionDetonate(level, blast, new java.util.ArrayList<>(), 4);
+            h.assertFalse(level.hasChunkAt(pos), "Damage check loaded a distant chunk");
+        } finally {
+            BrickDamage.PROJECTILES.set(old);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void rainWeathering(GameTestHelper h) {
         var level = h.getLevel();
         // Use a column above the test structure so its barrier roof cannot intercept rain.

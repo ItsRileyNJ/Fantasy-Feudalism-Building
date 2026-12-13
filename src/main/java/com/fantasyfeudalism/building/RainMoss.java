@@ -60,10 +60,11 @@ public final class RainMoss {
     public static void tryGrow(ServerLevel level, BlockPos pos, BlockState state) {
         Growth growth = GROWTH.get(state.getBlock());
         if (growth == null || !BrickDamage.RAIN_ENABLED.getAsBoolean()) return;
-        BlockPos above = pos.above();
-        if (!level.isEmptyBlock(above) || !level.isRainingAt(above)) return;
+        // Vanilla already chose a rainy column. Recheck exposure only on a successful roll.
         int odds = (growth.top() ? BrickDamage.TOP_ODDS : BrickDamage.MOSS_ODDS).getAsInt();
-        if (level.random.nextInt(odds) == 0) {
+        if (level.random.nextInt(odds) != 0) return;
+        BlockPos above = pos.above();
+        if (level.isEmptyBlock(above) && level.isRainingAt(above)) {
             level.setBlockAndUpdate(pos, growth.target().withPropertiesOf(state));
         }
     }

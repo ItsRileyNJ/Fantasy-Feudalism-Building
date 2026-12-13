@@ -1,9 +1,9 @@
 package com.fantasyfeudalism.building;
 
-import java.util.HashSet;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,6 +12,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -78,12 +80,18 @@ public final class BrickDamage {
     private static final class Shot {
         final long tick;
         final ResourceLocation dimension;
-        final Set<BlockPos> rolled = new HashSet<>();
+        private LongOpenHashSet rolled;
         BlockPos pendingHit;
 
         Shot(ServerLevel level) {
             tick = level.getGameTime();
             dimension = level.dimension().location();
+        }
+
+        boolean succeeds(ServerLevel level, BlockPos pos, double chance) {
+            // Count misses too, including repeated cannonball callbacks in the same tick.
+            if (rolled == null) rolled = new LongOpenHashSet();
+            return rolled.add(pos.asLong()) && level.random.nextDouble() < chance;
         }
     }
 
@@ -115,7 +123,7 @@ public final class BrickDamage {
         if (!(event.getRayTraceResult() instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;
         BlockPos pos = hit.getBlockPos().immutable();
         shot.pendingHit = pos;
-        if (mayDamage(level, projectile)) advance(level, shot, pos, true);
+        if (mayDamage(level, projectile)) advance(level, shot, pos, true, damageChance(true));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -124,50 +132,63 @@ public final class BrickDamage {
         if (!(event.getExplosion().getDirectSourceEntity() instanceof Projectile projectile) || !supported(projectile)) {
             // Ordinary explosions cannot finish an eroded brick.
             event.getAffectedBlocks().removeIf(pos -> {
-                Block block = level.getBlockState(pos).getBlock();
+                Block block = loadedState(level, pos).getBlock();
                 return BrickStages.supports(block) && BrickStages.next(block) == null;
             });
             return;
         }
 
-        // Supplementaries consumes this same mutable list when destroying blocks.
-        // Remove masonry before rolling, even if its damage roll fails.
-        Set<BlockPos> splash = new HashSet<>();
-        event.getAffectedBlocks().removeIf(pos -> {
-            if (!BrickStages.supports(level.getBlockState(pos).getBlock())) return false;
-            splash.add(pos.immutable());
-            return true;
-        });
         Shot shot = shotFor(projectile, level);
         BlockPos center = shot.pendingHit;
         shot.pendingHit = null;
-        if (!mayDamage(level, projectile) || !event.getExplosion().interactsWithBlocks()) return;
-        if (center != null) {
-            // Include the immediate neighbors even when blast resistance stops propagation.
-            for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
-                if (level.hasChunkAt(pos)) splash.add(pos.immutable());
+        boolean damage = mayDamage(level, projectile) && event.getExplosion().interactsWithBlocks();
+        double chance = damageChance(false);
+        // Always shield masonry from ordinary destruction. Queue only successful rolls
+        // so block updates cannot modify the explosion list while it is being filtered.
+        List<BlockPos> changes = new ArrayList<>();
+        event.getAffectedBlocks().removeIf(pos -> {
+            Block block = loadedState(level, pos).getBlock();
+            if (!BrickStages.supports(block)) return false;
+            if (damage && !pos.equals(center) && BrickStages.next(block) != null
+                    && shot.succeeds(level, pos, chance)) {
+                changes.add(pos.immutable());
             }
-            splash.remove(center);
+            return true;
+        });
+        if (!damage) return;
+        for (BlockPos pos : changes) {
+            BlockState state = loadedState(level, pos);
+            Block next = BrickStages.next(state.getBlock());
+            if (next != null) level.setBlock(pos, next.withPropertiesOf(state), Block.UPDATE_ALL);
         }
-        for (BlockPos pos : splash) advance(level, shot, pos, false);
+        if (center != null) {
+            // Scan the 26 neighbors with a reusable cursor. The shot already tracks duplicates.
+            for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
+                if (!pos.equals(center)) advance(level, shot, pos, false, chance);
+            }
+        }
+    }
+
+    // Modded explosions can include positions outside loaded chunks. Never request terrain for a damage check.
+    private static BlockState loadedState(ServerLevel level, BlockPos pos) {
+        LevelChunk chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        return chunk == null ? Blocks.AIR.defaultBlockState() : chunk.getBlockState(pos);
     }
 
     static double damageChance(boolean direct) {
         return (direct ? DIRECT : SPLASH).getAsInt() * CHANCE_MULTIPLIER.getAsDouble() / 100.0;
     }
 
-    private static void advance(ServerLevel level, Shot shot, BlockPos pos, boolean direct) {
-        BlockState state = level.getBlockState(pos);
+    private static void advance(ServerLevel level, Shot shot, BlockPos pos, boolean direct, double chance) {
+        BlockState state = loadedState(level, pos);
         if (!BrickStages.supports(state.getBlock())) return;
         Block next = BrickStages.next(state.getBlock());
         if (next == null && !direct) return;
-        // A cannonball can report multiple collisions and blasts in one tick. Count misses too.
-        if (!shot.rolled.add(pos.immutable())) return;
-        if (level.random.nextDouble() >= damageChance(direct)) return;
+        if (!shot.succeeds(level, pos, chance)) return;
         if (next == null) {
             level.destroyBlock(pos, false);
         } else {
-            level.setBlock(pos, next.withPropertiesOf(state), Block.UPDATE_ALL);
+            level.setBlock(pos.immutable(), next.withPropertiesOf(state), Block.UPDATE_ALL);
         }
     }
 
