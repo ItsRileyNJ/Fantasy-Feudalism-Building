@@ -12,22 +12,38 @@ def tiles = [
     eroded_trachyte_bricks: ['cracked_trachyte_bricks', [
         '4d', '056c', '16b', '2456c', '36ab', '', '17e', '2678f',
         '189e', '056ad', '', '147f', '248e', '3589d', '269c', ''
-    ]],
-    reinforced_eroded_mossy_cracked_stone_bricks4: ['cracked_reinforced_bricks_new2', [
-        '59e', '49d', '23ac', '14b', '05bc', '269c', '3578', '',
-        '36b', '359af', '2489be', '235abd', '136cd', '14cf', '05de', ''
     ]]
 ]
 
 def sprites = layout.projectDirectory.dir('src/main/resources/assets/fantasy_feudalism/textures/block')
+def mossyStone = sprites.file('eroded_mossy_reinforced_stone_bricks.png')
 def outputRoot = layout.buildDirectory.dir('generated/erosion')
 def erosion = tasks.register('generateErodedBricks') {
+    inputs.file(mossyStone)
     inputs.files(tiles.values().collect { sprites.file(it[0] + '.png') })
     inputs.property('tiles', tiles)
     outputs.dir(outputRoot)
     doLast {
         def dest = outputRoot.get().dir('assets/fantasy_feudalism/textures/block').asFile
         dest.mkdirs()
+        // Preserve the original stone and mortar pixels. Only neutralize the moss.
+        def stone = ImageIO.read(mossyStone.asFile)
+        assert stone.width == 16 && stone.height == 16
+        for (int y = 0; y < stone.height; y++) {
+            for (int x = 0; x < stone.width; x++) {
+                int pixel = stone.getRGB(x, y)
+                int red = (pixel >> 16) & 255
+                int green = (pixel >> 8) & 255
+                int blue = pixel & 255
+                if (green > red && green > blue) {
+                    int gray = Math.round(0.2126f * red + 0.7152f * green + 0.0722f * blue)
+                    stone.setRGB(x, y, (pixel & (255 << 24)) | (gray * 0x010101))
+                }
+            }
+        }
+        // Keep the existing sprite ID for resource packs targeting plain reinforced bricks.
+        ImageIO.write(stone, 'png', new File(dest, 'reinforced_eroded_mossy_cracked_stone_bricks4.png'))
+
         tiles.each { id, tile ->
             def parent = ImageIO.read(sprites.file(tile[0] + '.png').asFile)
             assert parent.width == 16 && parent.height == 16 && tile[1].size() == 16
@@ -38,7 +54,12 @@ def erosion = tasks.register('generateErodedBricks') {
                     boolean fracture = tile[1][y].contains(Integer.toHexString(x))
                     // Keep the parent's channel differences, including Gabbro's cool tint.
                     int green = (pixel >> 8) & 255
-                    int depth = fracture ? Math.max(1, Math.round(green * 0.34f)) : Math.round(green * 0.04f)
+                    // Blend toward the existing mortar tone so cracks never turn black.
+                    int mortar = id == 'eroded_gabbro_bricks' ? 30 : 109
+                    int depth = Math.round(green * 0.025f)
+                    if (fracture) {
+                        depth += Math.round(Math.max(0, green - mortar) * 0.67f)
+                    }
                     result.setRGB(x, y, pixel - depth * 0x010101)
                 }
             }

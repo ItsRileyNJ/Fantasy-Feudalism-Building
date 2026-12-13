@@ -41,10 +41,14 @@ public final class BrickDamageTests {
                     current = next.withPropertiesOf(current);
                     h.assertTrue(current.getValues().equals(state.getValues()), "Shape changed for " + state);
                 }
+                if (id.contains("reinforced")) {
+                    String last = BuiltInRegistries.BLOCK.getKey(current.getBlock()).getPath();
+                    h.assertTrue(last.contains("mossy") == id.contains("mossy"), "Wrong finish for " + id);
+                }
                 h.assertTrue(BrickStages.next(current.getBlock()) == null, "Wrong stage count for " + state);
             }
         }
-        h.assertTrue(checked == 68, "Mapped " + checked + " brick variants");
+        h.assertTrue(checked == 72, "Mapped " + checked + " brick variants");
         h.assertFalse(BrickStages.supports(Blocks.BRICKS), "Vanilla bricks included");
         h.succeed();
     }
@@ -114,7 +118,7 @@ public final class BrickDamageTests {
             ball.setPos(center.getCenter().add(0, 0, -1.5));
             ball.setDeltaMovement(0, 0, 2.5);
             ball.tick();
-            h.assertTrue(level.getBlockState(center).is(CRACKED_REINFORCED_STONE_BRICKS.get()), "Cannon direct hit");
+            h.assertTrue(level.getBlockState(center).is(CRACKED_REINFORCED_STONE_BRICKS.get()), "Cannon direct hit " + level.getBlockState(center) + " " + ball.position() + " " + BrickDamage.PROJECTILES.get());
             h.assertTrue(level.getBlockState(center.east()).is(CRACKED_GABBRO_BRICKS.get()), "Cannon splash");
             ball.discard();
         } finally {

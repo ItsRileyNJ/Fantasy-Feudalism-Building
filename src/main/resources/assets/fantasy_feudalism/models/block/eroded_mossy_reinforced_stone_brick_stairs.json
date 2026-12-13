@@ -1,0 +1,10 @@
+{
+  "parent": "block/stairs",
+  "textures": {
+    "particle": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks",
+    "bottom": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks",
+    "top": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks",
+    "side": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks"
+  },
+  "render_type": "solid"
+}
