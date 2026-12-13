@@ -121,7 +121,7 @@ public class BuildingTabs {
                 tabData.accept(BuildingBlocks.JARS_SMALL_GROUP.get().asItem());
                 tabData.accept(BuildingBlocks.HAMMER_AND_INGOTS.get().asItem());
                 tabData.accept(BuildingBlocks.CHISEL_AND_TONGS.get().asItem());
-            }).withSearchBar().build());
+            }).build());
 
     @SubscribeEvent
     public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
