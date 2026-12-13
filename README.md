@@ -9,9 +9,13 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.5-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.6-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
 `fantasy_feudalism`, so install only one copy.
+
+The build generates the three 16×16 eroded sprites from the cracked textures
+using the fracture patterns in `gradle/eroded-bricks.gradle`. Run
+`./gradlew generateErodedBricks` to preview them under `build/generated/erosion`.
 
 ## Progressive brick damage
 

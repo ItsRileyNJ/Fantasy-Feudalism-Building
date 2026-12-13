@@ -1,0 +1,50 @@
+// Generate final damage stages on the same 16x16 grid as the cracked blocks.
+// Each row contains the x coordinates (hex digits) of the deeper fractures.
+// Empty rows leave the original horizontal mortar joints intact.
+import javax.imageio.ImageIO
+import java.awt.image.BufferedImage
+
+def tiles = [
+    eroded_gabbro_bricks: ['cracked_gabbro_bricks', [
+        '2a', '29', '189e', '07d', '', '09f', '179de', '238d',
+        '279ce', '38a', '', '8f', '79f', '06ae', '15bd', '24a'
+    ]],
+    eroded_trachyte_bricks: ['cracked_trachyte_bricks', [
+        '4d', '056c', '16b', '2456c', '36ab', '', '17e', '2678f',
+        '189e', '056ad', '', '147f', '248e', '3589d', '269c', ''
+    ]],
+    reinforced_eroded_mossy_cracked_stone_bricks4: ['cracked_reinforced_bricks_new2', [
+        '59e', '49d', '23ac', '14b', '05bc', '269c', '3578', '',
+        '36b', '359af', '2489be', '235abd', '136cd', '14cf', '05de', ''
+    ]]
+]
+
+def sprites = layout.projectDirectory.dir('src/main/resources/assets/fantasy_feudalism/textures/block')
+def outputRoot = layout.buildDirectory.dir('generated/erosion')
+def erosion = tasks.register('generateErodedBricks') {
+    inputs.files(tiles.values().collect { sprites.file(it[0] + '.png') })
+    inputs.property('tiles', tiles)
+    outputs.dir(outputRoot)
+    doLast {
+        def dest = outputRoot.get().dir('assets/fantasy_feudalism/textures/block').asFile
+        dest.mkdirs()
+        tiles.each { id, tile ->
+            def parent = ImageIO.read(sprites.file(tile[0] + '.png').asFile)
+            assert parent.width == 16 && parent.height == 16 && tile[1].size() == 16
+            def result = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
+            for (int y = 0; y < 16; y++) {
+                for (int x = 0; x < 16; x++) {
+                    int pixel = parent.getRGB(x, y)
+                    boolean fracture = tile[1][y].contains(Integer.toHexString(x))
+                    // Keep the parent's channel differences, including Gabbro's cool tint.
+                    int green = (pixel >> 8) & 255
+                    int depth = fracture ? Math.max(1, Math.round(green * 0.34f)) : Math.round(green * 0.04f)
+                    result.setRGB(x, y, pixel - depth * 0x010101)
+                }
+            }
+            ImageIO.write(result, 'png', new File(dest, id + '.png'))
+        }
+    }
+}
+
+sourceSets.main.resources.srcDir(erosion)
