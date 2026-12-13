@@ -9,7 +9,7 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.8-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.9-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
 `fantasy_feudalism`, so install only one copy.
 
@@ -32,8 +32,9 @@ Destruction from a direct hit drops no block. Players can still mine the blocks.
 When the projectile causes a block-damaging explosion, each surrounding
 brick rolls independently at 10%. This includes the 26 neighbors of the
 impact and any additional bricks in the blast's affected block list.
-A brick gets one roll per impact, even if it appears in both sets. The direct
-target is excluded from splash. Explosions cannot destroy eroded bricks.
+The direct target is excluded from splash. Explosions cannot destroy eroded bricks.
+Each projectile gets one roll per block per game tick, shared across direct
+and splash damage. A failed roll also counts.
 
 The server config is `config/fantasy_feudalism-server.toml`. A world's
 `serverconfig` directory can override it. The defaults are shown below.

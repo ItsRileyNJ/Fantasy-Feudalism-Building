@@ -100,6 +100,51 @@ public final class BrickDamageTests {
     }
 
     @GameTest(template = "empty")
+    public static void duplicateCallbacks(GameTestHelper h) {
+        var level = h.getLevel();
+        var center = h.absolutePos(new BlockPos(3, 2, 3));
+        var side = center.east();
+        var shot = new Snowball(net.minecraft.world.entity.EntityType.SNOWBALL, level);
+        var hit = new BlockHitResult(center.getCenter(), Direction.UP, center, false);
+        var old = BrickDamage.PROJECTILES.get();
+        int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        level.setBlockAndUpdate(center, GABBRO_BRICKS.get().defaultBlockState());
+        level.setBlockAndUpdate(side, TRACHYTE_BRICKS.get().defaultBlockState());
+        try {
+            BrickDamage.PROJECTILES.set(List.of("minecraft:snowball"));
+            for (int i = 0; i < 3; i++) {
+                BrickDamage.DIRECT.set(i == 0 ? 0 : 100);
+                BrickDamage.SPLASH.set(100);
+                EventHooks.onProjectileImpact(shot, hit);
+                var blast = new Explosion(level, shot, center.getX(), center.getY(), center.getZ(),
+                        2, false, Explosion.BlockInteraction.DESTROY, List.of(center, side));
+                EventHooks.onExplosionDetonate(level, blast, new java.util.ArrayList<>(), 4);
+                h.assertTrue(blast.getToBlow().isEmpty(), "Repeat blast bypassed protection");
+            }
+            EventHooks.onProjectileImpact(shot, new BlockHitResult(side.getCenter(), Direction.UP, side, false));
+            h.assertTrue(level.getBlockState(center).is(GABBRO_BRICKS.get()), "Retried a failed direct roll");
+            h.assertTrue(level.getBlockState(side).is(CRACKED_TRACHYTE_BRICKS.get()), "Repeated splash or direct roll");
+        } finally {
+            BrickDamage.PROJECTILES.set(old);
+            BrickDamage.DIRECT.set(direct);
+            BrickDamage.SPLASH.set(splash);
+        }
+        h.runAfterDelay(1, () -> {
+            try {
+                BrickDamage.PROJECTILES.set(List.of("minecraft:snowball"));
+                BrickDamage.DIRECT.set(100);
+                EventHooks.onProjectileImpact(shot, hit);
+                EventHooks.onProjectileImpact(shot, hit);
+                h.assertTrue(level.getBlockState(center).is(CRACKED_GABBRO_BRICKS.get()), "Expected one new roll next tick");
+            } finally {
+                BrickDamage.PROJECTILES.set(old);
+                BrickDamage.DIRECT.set(direct);
+            }
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
     public static void cannonball(GameTestHelper h) {
         if (!ModList.get().isLoaded("supplementaries")) {
             h.succeed();
@@ -112,15 +157,17 @@ public final class BrickDamageTests {
         try {
             BrickDamage.DIRECT.set(100);
             BrickDamage.SPLASH.set(100);
-            level.setBlockAndUpdate(center, REINFORCED_STONE_BRICKS.get().defaultBlockState());
-            level.setBlockAndUpdate(center.east(), GABBRO_BRICKS.get().defaultBlockState());
-            var ball = type.create(level);
-            ball.setPos(center.getCenter().add(0, 0, -1.5));
-            ball.setDeltaMovement(0, 0, 2.5);
-            ball.tick();
-            h.assertTrue(level.getBlockState(center).is(CRACKED_REINFORCED_STONE_BRICKS.get()), "Cannon direct hit " + level.getBlockState(center) + " " + ball.position() + " " + BrickDamage.PROJECTILES.get());
-            h.assertTrue(level.getBlockState(center.east()).is(CRACKED_GABBRO_BRICKS.get()), "Cannon splash");
-            ball.discard();
+            for (int n = 0; n < 20; n++) {
+                level.setBlockAndUpdate(center, REINFORCED_STONE_BRICKS.get().defaultBlockState());
+                level.setBlockAndUpdate(center.east(), GABBRO_BRICKS.get().defaultBlockState());
+                var ball = type.create(level);
+                ball.setPos(center.getCenter().add(0, 0, -1.5));
+                ball.setDeltaMovement(0, 0, 2.5);
+                ball.tick();
+                h.assertTrue(level.getBlockState(center).is(CRACKED_REINFORCED_STONE_BRICKS.get()), "Cannon direct hit " + level.getBlockState(center) + " " + ball.position() + " " + BrickDamage.PROJECTILES.get());
+                h.assertTrue(level.getBlockState(center.east()).is(CRACKED_GABBRO_BRICKS.get()), "Cannon splash");
+                ball.discard();
+            }
         } finally {
             BrickDamage.DIRECT.set(direct);
             BrickDamage.SPLASH.set(splash);

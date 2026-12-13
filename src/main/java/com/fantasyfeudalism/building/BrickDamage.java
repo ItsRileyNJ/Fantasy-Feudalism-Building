@@ -46,8 +46,28 @@ public final class BrickDamage {
     }
 
     // Some projectiles bounce or never explode. Do not retain them or their levels.
-    private record Impact(BlockPos pos, long tick) {}
-    private static final Map<Projectile, Impact> IMPACTS = new WeakHashMap<>();
+    private static final class Shot {
+        final long tick;
+        final ResourceLocation dimension;
+        final Set<BlockPos> rolled = new HashSet<>();
+        BlockPos pendingHit;
+
+        Shot(ServerLevel level) {
+            tick = level.getGameTime();
+            dimension = level.dimension().location();
+        }
+    }
+
+    private static final Map<Projectile, Shot> SHOTS = new WeakHashMap<>();
+
+    private static Shot shotFor(Projectile projectile, ServerLevel level) {
+        Shot shot = SHOTS.get(projectile);
+        if (shot == null || shot.tick != level.getGameTime() || !shot.dimension.equals(level.dimension().location())) {
+            shot = new Shot(level);
+            SHOTS.put(projectile, shot);
+        }
+        return shot;
+    }
 
     private static boolean supported(Projectile projectile) {
         return PROJECTILES.get().contains(BuiltInRegistries.ENTITY_TYPE.getKey(projectile.getType()).toString());
@@ -61,11 +81,12 @@ public final class BrickDamage {
     public static void impact(ProjectileImpactEvent event) {
         Projectile projectile = event.getProjectile();
         if (!(projectile.level() instanceof ServerLevel level) || !supported(projectile)) return;
-        IMPACTS.remove(projectile);
+        Shot shot = shotFor(projectile, level);
+        shot.pendingHit = null;
         if (!(event.getRayTraceResult() instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;
         BlockPos pos = hit.getBlockPos().immutable();
-        IMPACTS.put(projectile, new Impact(pos, level.getGameTime()));
-        if (mayDamage(level, projectile)) advance(level, pos, true);
+        shot.pendingHit = pos;
+        if (mayDamage(level, projectile)) advance(level, shot, pos, true);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -88,24 +109,27 @@ public final class BrickDamage {
             splash.add(pos.immutable());
             return true;
         });
-        Impact hit = IMPACTS.remove(projectile);
+        Shot shot = shotFor(projectile, level);
+        BlockPos center = shot.pendingHit;
+        shot.pendingHit = null;
         if (!mayDamage(level, projectile) || !event.getExplosion().interactsWithBlocks()) return;
-        if (hit != null && hit.tick() == level.getGameTime()) {
+        if (center != null) {
             // Include the immediate neighbors even when blast resistance stops propagation.
-            BlockPos center = hit.pos();
             for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
                 if (level.hasChunkAt(pos)) splash.add(pos.immutable());
             }
             splash.remove(center);
         }
-        for (BlockPos pos : splash) advance(level, pos, false);
+        for (BlockPos pos : splash) advance(level, shot, pos, false);
     }
 
-    private static void advance(ServerLevel level, BlockPos pos, boolean direct) {
+    private static void advance(ServerLevel level, Shot shot, BlockPos pos, boolean direct) {
         BlockState state = level.getBlockState(pos);
         if (!BrickStages.supports(state.getBlock())) return;
         Block next = BrickStages.next(state.getBlock());
         if (next == null && !direct) return;
+        // A cannonball can report multiple collisions and blasts in one tick. Count misses too.
+        if (!shot.rolled.add(pos.immutable())) return;
         if (level.random.nextInt(100) >= (direct ? DIRECT : SPLASH).get()) return;
         if (next == null) {
             level.destroyBlock(pos, false);
