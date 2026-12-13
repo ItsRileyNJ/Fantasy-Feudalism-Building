@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
-  "features": "fantasy_feudalism:dark_gravel",
+  "features": [
+    "fantasy_feudalism:normal_gravel",
+    "fantasy_feudalism:dark_gravel"
+  ],
   "step": "underground_ores"
 }
