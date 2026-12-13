@@ -1,10 +1,11 @@
 {
-  "parent": "block/slab",
+  "parent": "fantasy_feudalism:block/template_moss_edge_slab",
   "textures": {
     "particle": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks",
     "bottom": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks",
     "top": "minecraft:block/moss_block",
-    "side": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks"
+    "side": "fantasy_feudalism:block/edge_0_eroded_mossy_reinforced_stone_bricks",
+    "lower": "fantasy_feudalism:block/edge_8_eroded_mossy_reinforced_stone_bricks"
   },
   "render_type": "solid"
 }

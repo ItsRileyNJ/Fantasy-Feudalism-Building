@@ -4,7 +4,7 @@
     "particle": "fantasy_feudalism:block/mossy_reinforced_stone_bricks2",
     "bottom": "fantasy_feudalism:block/mossy_reinforced_stone_bricks2",
     "top": "minecraft:block/moss_block",
-    "side": "fantasy_feudalism:block/mossy_reinforced_stone_bricks2"
+    "side": "fantasy_feudalism:block/edge_0_mossy_reinforced_stone_bricks2"
   },
   "render_type": "solid"
 }

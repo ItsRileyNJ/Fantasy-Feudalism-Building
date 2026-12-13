@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.fantasyfeudalism.building'
-version = '1.2.14'
+version = '1.2.15'
 base { archivesName = 'fantasy_feudalism' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -47,3 +47,4 @@ tasks.named('jar') {
 }
 
 apply from: 'gradle/eroded-bricks.gradle'
+apply from: 'gradle/moss-edges.gradle'

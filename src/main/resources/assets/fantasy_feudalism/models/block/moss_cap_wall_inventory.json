@@ -20,16 +20,16 @@
           "texture": "#wall"
         },
         "north": {
-          "texture": "#wall"
+          "texture": "#edge"
         },
         "south": {
-          "texture": "#wall"
+          "texture": "#edge"
         },
         "west": {
-          "texture": "#wall"
+          "texture": "#edge"
         },
         "east": {
-          "texture": "#wall"
+          "texture": "#edge"
         }
       }
     },
@@ -52,16 +52,16 @@
           "texture": "#wall"
         },
         "north": {
-          "texture": "#wall"
+          "texture": "#shortEdge"
         },
         "south": {
-          "texture": "#wall"
+          "texture": "#shortEdge"
         },
         "west": {
-          "texture": "#wall"
+          "texture": "#shortEdge"
         },
         "east": {
-          "texture": "#wall"
+          "texture": "#shortEdge"
         }
       }
     }

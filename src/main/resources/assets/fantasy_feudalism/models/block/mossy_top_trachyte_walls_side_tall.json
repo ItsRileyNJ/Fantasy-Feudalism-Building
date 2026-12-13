@@ -2,7 +2,8 @@
   "parent": "fantasy_feudalism:block/moss_cap_wall_side_tall",
   "textures": {
     "wall": "fantasy_feudalism:block/mossy_trachyte_bricks",
-    "particle": "fantasy_feudalism:block/mossy_trachyte_bricks"
+    "particle": "fantasy_feudalism:block/mossy_trachyte_bricks",
+    "edge": "fantasy_feudalism:block/edge_0_mossy_trachyte_bricks"
   },
   "render_type": "solid"
 }

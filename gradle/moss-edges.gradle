@@ -1,0 +1,48 @@
+import javax.imageio.ImageIO
+import java.awt.image.BufferedImage
+
+// Side UVs follow the original brick courses. Only move the hanging moss,
+// starting at row 0 (full), 2 (wall arm), 3 (inventory arm), or 8 (half).
+def edges = [
+    cracked_mossy_reinforced_stone_bricks_new: [0, 2, 3, 8],
+    eroded_mossy_reinforced_stone_bricks: [0, 2, 3, 8],
+    mossy_cracked_gabbro_bricks: [0, 2, 3, 8],
+    mossy_cracked_trachyte_bricks: [0, 8],
+    mossy_gabbro_bricks: [0, 2, 3, 8],
+    mossy_reinforced_stone_bricks2: [0, 2, 3, 8],
+    mossy_trachyte_bricks: [0, 2, 3, 8],
+]
+def sprites = layout.projectDirectory.dir('src/main/resources/assets/fantasy_feudalism/textures/block')
+def output = layout.buildDirectory.dir('generated/mossEdges')
+def generateEdges = tasks.register('generateMossEdges') {
+    inputs.property('edges', edges)
+    inputs.files(edges.keySet().collect { sprites.file(it + '.png') })
+    inputs.files(sprites.file('mossy_top_gabbro_bricks.png'), sprites.file('mossy_top_trachyte_bricks.png'))
+    outputs.dir(output)
+    doLast {
+        def folder = output.get().dir('assets/fantasy_feudalism/textures/block').asFile
+        folder.mkdirs()
+        edges.each { name, rows ->
+            def material = name.contains('gabbro') ? 'gabbro' : 'trachyte'
+            def fringe = ImageIO.read(sprites.file("mossy_top_${material}_bricks.png").asFile)
+            def base = ImageIO.read(sprites.file(name + '.png').asFile)
+            assert base.width == 16 && base.height == 16 && fringe.width == 16 && fringe.height == 16
+            rows.each { row ->
+                def result = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
+                result.setRGB(0, 0, 16, 16, base.getRGB(0, 0, 16, 16, null, 0, 16), 0, 16)
+                // Copy only the contiguous green fringe, leaving isolated patches and cracks intact.
+                for (int x = 0; x < 16; x++) {
+                    for (int y = 0; y < 4; y++) {
+                        int pixel = fringe.getRGB(x, y)
+                        int green = (pixel >> 8) & 255
+                        if (green <= ((pixel >> 16) & 255) || green <= (pixel & 255)) break
+                        result.setRGB(x, row + y, pixel)
+                    }
+                }
+                ImageIO.write(result, 'png', new File(folder, "edge_${row}_${name}.png"))
+            }
+        }
+    }
+}
+
+sourceSets.main.resources.srcDir(generateEdges)

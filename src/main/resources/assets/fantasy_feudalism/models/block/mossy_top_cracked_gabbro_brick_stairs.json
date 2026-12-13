@@ -1,10 +1,11 @@
 {
-  "parent": "block/stairs",
+  "parent": "fantasy_feudalism:block/template_moss_edge_stairs",
   "textures": {
     "particle": "fantasy_feudalism:block/mossy_cracked_gabbro_bricks",
     "bottom": "fantasy_feudalism:block/mossy_cracked_gabbro_bricks",
     "top": "minecraft:block/moss_block",
-    "side": "fantasy_feudalism:block/mossy_cracked_gabbro_bricks"
+    "side": "fantasy_feudalism:block/edge_0_mossy_cracked_gabbro_bricks",
+    "lower": "fantasy_feudalism:block/edge_8_mossy_cracked_gabbro_bricks"
   },
   "render_type": "solid"
 }

@@ -2,7 +2,8 @@
   "parent": "fantasy_feudalism:block/moss_cap_wall",
   "textures": {
     "wall": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks",
-    "particle": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks"
+    "particle": "fantasy_feudalism:block/eroded_mossy_reinforced_stone_bricks",
+    "shortEdge": "fantasy_feudalism:block/edge_2_eroded_mossy_reinforced_stone_bricks"
   },
   "render_type": "solid"
 }

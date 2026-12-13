@@ -6,8 +6,8 @@
       "faces": {
         "down": {"texture": "#bottom", "cullface": "down"},
         "up": {"texture": "#top"},
-        "west": {"texture": "#side", "uv": [0, 0, 8, 8], "cullface": "west"},
-        "north": {"texture": "#side", "uv": [8, 0, 16, 8], "cullface": "north"}
+        "west": {"texture": "#lower", "cullface": "west"},
+        "north": {"texture": "#lower", "cullface": "north"}
       }
     },
     {

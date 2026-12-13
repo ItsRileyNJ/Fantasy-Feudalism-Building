@@ -1,10 +1,11 @@
 {
-  "parent": "block/inner_stairs",
+  "parent": "fantasy_feudalism:block/template_moss_edge_inner_stairs",
   "textures": {
     "particle": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new",
     "bottom": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new",
     "top": "minecraft:block/moss_block",
-    "side": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new"
+    "side": "fantasy_feudalism:block/edge_0_cracked_mossy_reinforced_stone_bricks_new",
+    "lower": "fantasy_feudalism:block/edge_8_cracked_mossy_reinforced_stone_bricks_new"
   },
   "render_type": "solid"
 }

@@ -22,16 +22,16 @@
           "cullface": "down"
         },
         "north": {
-          "texture": "#wall"
+          "texture": "#edge"
         },
         "south": {
-          "texture": "#wall"
+          "texture": "#edge"
         },
         "west": {
-          "texture": "#wall"
+          "texture": "#edge"
         },
         "east": {
-          "texture": "#wall"
+          "texture": "#edge"
         }
       }
     }

@@ -2,7 +2,9 @@
   "parent": "fantasy_feudalism:block/moss_cap_wall_inventory",
   "textures": {
     "wall": "fantasy_feudalism:block/mossy_gabbro_bricks",
-    "particle": "fantasy_feudalism:block/mossy_gabbro_bricks"
+    "particle": "fantasy_feudalism:block/mossy_gabbro_bricks",
+    "edge": "fantasy_feudalism:block/edge_0_mossy_gabbro_bricks",
+    "shortEdge": "fantasy_feudalism:block/edge_3_mossy_gabbro_bricks"
   },
   "render_type": "solid"
 }
