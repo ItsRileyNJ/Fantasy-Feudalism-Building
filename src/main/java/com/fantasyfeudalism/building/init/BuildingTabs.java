@@ -39,6 +39,7 @@ public class BuildingTabs {
                 tabData.accept(BuildingBlocks.MOSSY_TOP_CRACKED_REINFORCED_SLABS.get().asItem());
                 tabData.accept(BuildingBlocks.REINFORCED_STONE_BRICK_WALL.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_REINFORCED_STONE_BRICK_WALL.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_REINFORCED_STONE_BRICK_WALL.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_REINFORCED_STONE_BRICK_WALL.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_MOSSY_REINFORCED_STONE_BRICK_WALLS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_TOP_CRACKED_REINFORCED_STONE_BRICK_WALL.get().asItem());
@@ -47,17 +48,21 @@ public class BuildingTabs {
                 tabData.accept(BuildingBlocks.MOSSY_CRACKED_TRACHYTE_BRICKS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_TOP_TRACHYTE_BRICKS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_TRACHYTE_BRICKS.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_TRACHYTE_BRICKS.get().asItem());
                 tabData.accept(BuildingBlocks.TRACHYTE_BRICK_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_TRACHYTE_BRICK_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_TRACHYTE_BRICK_STAIRS.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_TRACHYTE_BRICK_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_MOSSY_TRACHYTE_BRICK_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_TOP_TRACHYTE_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.TRACHYTE_WALLS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_TRACHYTE_WALLS.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_TRACHYTE_WALLS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_TRACHYTE_WALLS.get().asItem());
                 tabData.accept(BuildingBlocks.TRACHYTE_BRICK_SLABS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_TRACHYTE_BRICK_SLABS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_TRACHYTE_BRICK_SLABS.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_TRACHYTE_BRICK_SLABS.get().asItem());
                 tabData.accept(BuildingBlocks.TRACHYTE.get().asItem());
                 tabData.accept(BuildingBlocks.GRAVEL_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.GRAVEL_SLABS.get().asItem());
@@ -74,9 +79,15 @@ public class BuildingTabs {
                 tabData.accept(BuildingBlocks.GABBRO_BRICK_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.GABBRO_BRICK_SLABS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_GABBRO_BRICKS.get().asItem());
+            tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICKS.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICKS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_CRACKED_GABBRO_BRICKS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_GABBRO_BRICK_STAIRS.get().asItem());
+            tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_STAIRS.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_GABBRO_BRICK_SLABS.get().asItem());
+            tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_SLABS.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_SLABS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_CRACKED_GABBRO_BRICK_STAIRS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_CRACKED_GABBRO_BRICK_SLABS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_GABBRO_BRICKS.get().asItem());
@@ -87,6 +98,8 @@ public class BuildingTabs {
                 tabData.accept(BuildingBlocks.MOSSY_TOP_GABBRO_BRICK_SLABS.get().asItem());
                 tabData.accept(BuildingBlocks.GABBRO_BRICK_WALLS.get().asItem());
                 tabData.accept(BuildingBlocks.CRACKED_GABBRO_BRICK_WALLS.get().asItem());
+            tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_WALLS.get().asItem());
+                tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_WALLS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_GABBRO_BRICK_WALLS.get().asItem());
                 tabData.accept(BuildingBlocks.MOSSY_CRACKED_GABBRO_BRICK_WALLS.get().asItem());
                 tabData.accept(BuildingItems.TITANIUM_NUGGET.get());
@@ -120,9 +133,12 @@ public class BuildingTabs {
             tabData.accept(BuildingBlocks.GABBRO_BRICK_STAIRS.get().asItem());
             tabData.accept(BuildingBlocks.GABBRO_BRICK_SLABS.get().asItem());
             tabData.accept(BuildingBlocks.CRACKED_GABBRO_BRICKS.get().asItem());
+            tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICKS.get().asItem());
             tabData.accept(BuildingBlocks.MOSSY_CRACKED_GABBRO_BRICKS.get().asItem());
             tabData.accept(BuildingBlocks.CRACKED_GABBRO_BRICK_STAIRS.get().asItem());
+            tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_STAIRS.get().asItem());
             tabData.accept(BuildingBlocks.CRACKED_GABBRO_BRICK_SLABS.get().asItem());
+            tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_SLABS.get().asItem());
             tabData.accept(BuildingBlocks.MOSSY_CRACKED_GABBRO_BRICK_STAIRS.get().asItem());
             tabData.accept(BuildingBlocks.MOSSY_CRACKED_GABBRO_BRICK_SLABS.get().asItem());
             tabData.accept(BuildingBlocks.MOSSY_GABBRO_BRICKS.get().asItem());
@@ -133,6 +149,7 @@ public class BuildingTabs {
             tabData.accept(BuildingBlocks.MOSSY_TOP_GABBRO_BRICK_SLABS.get().asItem());
             tabData.accept(BuildingBlocks.GABBRO_BRICK_WALLS.get().asItem());
             tabData.accept(BuildingBlocks.CRACKED_GABBRO_BRICK_WALLS.get().asItem());
+            tabData.accept(BuildingBlocks.ERODED_GABBRO_BRICK_WALLS.get().asItem());
             tabData.accept(BuildingBlocks.MOSSY_GABBRO_BRICK_WALLS.get().asItem());
             tabData.accept(BuildingBlocks.MOSSY_CRACKED_GABBRO_BRICK_WALLS.get().asItem());
 

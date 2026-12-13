@@ -1,0 +1,10 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "particle": "fantasy_feudalism:block/eroded_trachyte_bricks",
+    "bottom": "fantasy_feudalism:block/eroded_trachyte_bricks",
+    "top": "fantasy_feudalism:block/eroded_trachyte_bricks",
+    "side": "fantasy_feudalism:block/eroded_trachyte_bricks"
+  },
+  "render_type": "solid"
+}

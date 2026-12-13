@@ -3,14 +3,17 @@
   "values": [
     "fantasy_feudalism:mossy_cracked_gabbro_brick_walls",
     "fantasy_feudalism:mossy_gabbro_brick_walls",
+    "fantasy_feudalism:eroded_gabbro_brick_walls",
     "fantasy_feudalism:cracked_gabbro_brick_walls",
     "fantasy_feudalism:gabbro_brick_walls",
     "fantasy_feudalism:mossy_trachyte_walls",
+    "fantasy_feudalism:eroded_trachyte_walls",
     "fantasy_feudalism:cracked_trachyte_walls",
     "fantasy_feudalism:trachyte_walls",
     "fantasy_feudalism:mossy_top_cracked_reinforced_stone_brick_wall",
     "fantasy_feudalism:cracked_mossy_reinforced_stone_brick_walls",
     "fantasy_feudalism:mossy_reinforced_stone_brick_wall",
+    "fantasy_feudalism:eroded_reinforced_stone_brick_wall",
     "fantasy_feudalism:cracked_reinforced_stone_brick_wall",
     "fantasy_feudalism:reinforced_stone_brick_wall"
   ]

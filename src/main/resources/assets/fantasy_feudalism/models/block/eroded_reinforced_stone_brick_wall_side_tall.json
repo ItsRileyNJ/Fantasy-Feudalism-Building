@@ -1,0 +1,8 @@
+{
+  "parent": "block/template_wall_side_tall",
+  "textures": {
+    "wall": "fantasy_feudalism:block/reinforced_eroded_mossy_cracked_stone_bricks4",
+    "particle": "fantasy_feudalism:block/reinforced_eroded_mossy_cracked_stone_bricks4"
+  },
+  "render_type": "solid"
+}

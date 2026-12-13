@@ -9,9 +9,44 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.4-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.5-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
 `fantasy_feudalism`, so install only one copy.
+
+## Progressive brick damage
+
+Only this mod's reinforced stone, Trachyte and Gabbro bricks participate,
+including their mossy variants, stairs, slabs and walls. Raw stone and
+other mods' blocks keep their normal behavior.
+
+A listed projectile has a 25% chance to advance the struck block one stage
+from intact to cracked, cracked to eroded, or eroded to destroyed.
+Destruction from a direct hit drops no block. Players can still mine the blocks.
+
+When the projectile causes a block-damaging explosion, each surrounding
+brick rolls independently at 10%. This includes the 26 neighbors of the
+impact and any additional bricks in the blast's affected block list.
+A brick gets one roll per impact, even if it appears in both sets. The direct
+target is excluded from splash. Explosions cannot destroy eroded bricks.
+
+The server config is `config/fantasy_feudalism-server.toml`. A world's
+`serverconfig` directory can override it. The defaults are shown below.
+
+```toml
+[brickDamage]
+projectiles = ["supplementaries:cannonball"]
+directPercent = 25
+splashPercent = 10
+```
+
+Add projectile entity IDs to the list, for example
+`["supplementaries:cannonball", "minecraft:arrow"]`. Supplementaries is
+optional. Other mods must fire NeoForge's projectile impact event and
+attribute explosions to the projectile for splash damage to work.
+
+Run `./gradlew -PbrickTests runGameTestServer` to test the stage mappings
+and impacts. To exercise actual cannonball collisions, put Supplementaries
+and Moonlight in `run-tests/mods` before running the tests.
 
 ## Dark Gravel
 

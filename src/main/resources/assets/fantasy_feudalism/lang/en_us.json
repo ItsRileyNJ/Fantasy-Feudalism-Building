@@ -1,4 +1,13 @@
 {
+  "block.fantasy_feudalism.eroded_trachyte_walls": "Eroded Trachyte Brick Wall",
+  "block.fantasy_feudalism.eroded_trachyte_brick_slabs": "Eroded Trachyte Brick Slab",
+  "block.fantasy_feudalism.eroded_trachyte_brick_stairs": "Eroded Trachyte Brick Stair",
+  "block.fantasy_feudalism.eroded_trachyte_bricks": "Eroded Trachyte Bricks",
+  "block.fantasy_feudalism.eroded_gabbro_brick_walls": "Eroded Gabbro Brick Wall",
+  "block.fantasy_feudalism.eroded_gabbro_brick_slabs": "Eroded Gabbro Brick Slab",
+  "block.fantasy_feudalism.eroded_gabbro_brick_stairs": "Eroded Gabbro Brick Stair",
+  "block.fantasy_feudalism.eroded_gabbro_bricks": "Eroded Gabbro Bricks",
+  "block.fantasy_feudalism.eroded_reinforced_stone_brick_wall": "Eroded Reinforced Stone Brick Wall",
   "block.fantasy_feudalism.cracked_mossy_reinforced_stone_brick_slabs": "Cracked Mossy Reinforced Stone Brick Slab",
   "block.fantasy_feudalism.mossy_reinforced_stone_brick_slabs": "Mossy Reinforced Stone Brick Slab",
   "block.fantasy_feudalism.gabbro_brick_stairs": "Gabbro Brick Stair",

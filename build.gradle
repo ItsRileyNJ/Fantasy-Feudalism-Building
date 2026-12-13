@@ -4,18 +4,38 @@ plugins {
 }
 
 group = 'com.fantasyfeudalism.building'
-version = '1.2.4'
+version = '1.2.5'
 base { archivesName = 'fantasy_feudalism' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations {
+    gameTestImplementation.extendsFrom implementation
+    gameTestRuntimeOnly.extendsFrom runtimeOnly
+}
+
 neoForge {
     version = '21.1.268'
+    addModdingDependenciesTo sourceSets.gameTest
     runs {
         client { client() }
         server { server() }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-tests')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'fantasy_feudalism'
+        }
     }
     mods {
-        fantasy_feudalism { sourceSet sourceSets.main }
+        fantasy_feudalism {
+            sourceSet sourceSets.main
+            if (project.hasProperty('brickTests')) sourceSet sourceSets.gameTest
+        }
     }
 }
 

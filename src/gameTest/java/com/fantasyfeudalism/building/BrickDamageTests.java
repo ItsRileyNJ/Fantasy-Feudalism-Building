@@ -1,0 +1,126 @@
+package com.fantasyfeudalism.building;
+
+import static com.fantasyfeudalism.building.init.BuildingBlocks.*;
+
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.projectile.Snowball;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(BuildingMod.MODID)
+@PrefixGameTestTemplate(false)
+public final class BrickDamageTests {
+    @GameTest(template = "empty")
+    public static void stageProperties(GameTestHelper h) {
+        int checked = 0;
+        for (var entry : REGISTRY.getEntries()) {
+            var block = entry.get();
+            String id = entry.getId().getPath();
+            boolean brick = id.contains("brick") || id.contains("trachyte_wall")
+                    || id.contains("trachyte_stairs") || id.contains("reinforced_slabs");
+            h.assertTrue(BrickStages.supports(block) == brick, id);
+            if (!brick) continue;
+            checked++;
+            int steps = id.contains("eroded") ? 0 : id.contains("cracked") ? 1 : 2;
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                var current = state;
+                for (int i = 0; i < steps; i++) {
+                    var next = BrickStages.next(current.getBlock());
+                    h.assertTrue(next != null, "Early destruction of " + state);
+                    current = next.withPropertiesOf(current);
+                    h.assertTrue(current.getValues().equals(state.getValues()), "Shape changed for " + state);
+                }
+                h.assertTrue(BrickStages.next(current.getBlock()) == null, "Wrong stage count for " + state);
+            }
+        }
+        h.assertTrue(checked == 68, "Mapped " + checked + " brick variants");
+        h.assertFalse(BrickStages.supports(Blocks.BRICKS), "Vanilla bricks included");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void repeatedHits(GameTestHelper h) {
+        var level = h.getLevel();
+        var center = h.absolutePos(new BlockPos(3, 2, 3));
+        var side = center.east();
+        var vanilla = center.west();
+        var old = BrickDamage.PROJECTILES.get();
+        int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        try {
+            level.setBlockAndUpdate(center, GABBRO_BRICKS.get().defaultBlockState());
+            level.setBlockAndUpdate(side, TRACHYTE_BRICKS.get().defaultBlockState());
+            level.setBlockAndUpdate(vanilla, Blocks.BRICKS.defaultBlockState());
+            BrickDamage.DIRECT.set(100);
+            BrickDamage.SPLASH.set(100);
+            BrickDamage.PROJECTILES.set(List.of());
+            var hit = new BlockHitResult(center.getCenter(), Direction.UP, center, false);
+            EventHooks.onProjectileImpact(new Snowball(net.minecraft.world.entity.EntityType.SNOWBALL, level), hit);
+            h.assertTrue(level.getBlockState(center).is(GABBRO_BRICKS.get()), "Unlisted hit");
+            BrickDamage.PROJECTILES.set(List.of("minecraft:snowball"));
+            for (int i = 0; i < 4; i++) {
+                BrickDamage.DIRECT.set(i == 0 ? 0 : 100);
+                var shot = new Snowball(net.minecraft.world.entity.EntityType.SNOWBALL, level);
+                EventHooks.onProjectileImpact(shot, hit);
+                var blast = new Explosion(level, shot, center.getX(), center.getY(), center.getZ(),
+                        2, false, Explosion.BlockInteraction.DESTROY, List.of(center, side, side, vanilla));
+                EventHooks.onExplosionDetonate(level, blast, new java.util.ArrayList<>(), 4);
+                var expected = switch (i) {
+                    case 0 -> GABBRO_BRICKS.get();
+                    case 1 -> CRACKED_GABBRO_BRICKS.get();
+                    case 2 -> ERODED_GABBRO_BRICKS.get();
+                    default -> Blocks.AIR;
+                };
+                h.assertTrue(level.getBlockState(center).is(expected), "Incorrect direct stage " + i);
+                h.assertTrue(level.getBlockState(side).is(i == 0 ? CRACKED_TRACHYTE_BRICKS.get()
+                        : ERODED_TRACHYTE_BRICKS.get()), "Incorrect splash stage " + i);
+                h.assertTrue(blast.getToBlow().contains(vanilla) && !blast.getToBlow().contains(side)
+                        && (i == 3 || !blast.getToBlow().contains(center)), "Explosion filtering");
+            }
+        } finally {
+            BrickDamage.PROJECTILES.set(old);
+            BrickDamage.DIRECT.set(direct);
+            BrickDamage.SPLASH.set(splash);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void cannonball(GameTestHelper h) {
+        if (!ModList.get().isLoaded("supplementaries")) {
+            h.succeed();
+            return;
+        }
+        var level = h.getLevel();
+        var center = h.absolutePos(new BlockPos(3, 2, 3));
+        var type = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse("supplementaries:cannonball")).orElseThrow();
+        int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        try {
+            BrickDamage.DIRECT.set(100);
+            BrickDamage.SPLASH.set(100);
+            level.setBlockAndUpdate(center, REINFORCED_STONE_BRICKS.get().defaultBlockState());
+            level.setBlockAndUpdate(center.east(), GABBRO_BRICKS.get().defaultBlockState());
+            var ball = type.create(level);
+            ball.setPos(center.getCenter().add(0, 0, -1.5));
+            ball.setDeltaMovement(0, 0, 2.5);
+            ball.tick();
+            h.assertTrue(level.getBlockState(center).is(CRACKED_REINFORCED_STONE_BRICKS.get()), "Cannon direct hit");
+            h.assertTrue(level.getBlockState(center.east()).is(CRACKED_GABBRO_BRICKS.get()), "Cannon splash");
+            ball.discard();
+        } finally {
+            BrickDamage.DIRECT.set(direct);
+            BrickDamage.SPLASH.set(splash);
+        }
+        h.succeed();
+    }
+}
