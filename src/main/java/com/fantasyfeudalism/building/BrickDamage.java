@@ -22,12 +22,14 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
 @EventBusSubscriber(modid = BuildingMod.MODID)
 public final class BrickDamage {
     private static final String CANNONBALL = "supplementaries:cannonball";
     static final ModConfigSpec CONFIG;
     static final ModConfigSpec.BooleanValue RAIN_ENABLED;
+    private static final ModConfigSpec.BooleanValue RAIN_RATES_UPDATED;
     static final ModConfigSpec.IntValue MOSS_ODDS;
     static final ModConfigSpec.IntValue TOP_ODDS;
     static final ModConfigSpec.ConfigValue<List<? extends String>> PROJECTILES;
@@ -52,11 +54,24 @@ public final class BrickDamage {
         RAIN_ENABLED = builder.comment("Allow direct rain to grow moss on exposed bricks.")
                 .define("enabled", true);
         MOSS_ODDS = builder.comment("One chance in this many vanilla rain checks to become mossy.")
-                .defineInRange("mossOneIn", 200, 1, Integer.MAX_VALUE);
+                .defineInRange("mossOneIn", 70, 1, Integer.MAX_VALUE);
         TOP_ODDS = builder.comment("One chance in this many vanilla rain checks to grow a mossy top.")
-                .defineInRange("mossyTopOneIn", 1000, 1, Integer.MAX_VALUE);
+                .defineInRange("mossyTopOneIn", 352, 1, Integer.MAX_VALUE);
+        RAIN_RATES_UPDATED = builder.comment("Tracks the one-time upgrade of the 1.2.13 default rain rates.")
+                .define("ratesUpdated", false);
         builder.pop();
         CONFIG = builder.build();
+    }
+
+    @SubscribeEvent
+    public static void updateRainDefaults(ServerStartingEvent event) {
+        if (RAIN_RATES_UPDATED.getAsBoolean()) return;
+        if (MOSS_ODDS.getAsInt() == 200 && TOP_ODDS.getAsInt() == 1000) {
+            MOSS_ODDS.set(MOSS_ODDS.getDefault());
+            TOP_ODDS.set(TOP_ODDS.getDefault());
+        }
+        RAIN_RATES_UPDATED.set(true);
+        CONFIG.save();
     }
 
     // Some projectiles bounce or never explode. Do not retain them or their levels.

@@ -9,7 +9,7 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.13-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.14-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
 `fantasy_feudalism`, so install only one copy.
 
@@ -33,14 +33,17 @@ In `config/fantasy_feudalism-server.toml`, set `enabled = false` under
 ```toml
 [rainMoss]
 enabled = true
-mossOneIn = 200
-mossyTopOneIn = 1000
+mossOneIn = 70
+mossyTopOneIn = 352
 ```
+
+On first startup, 1.2.14 updates the previous default pair (200 and 1000)
+automatically. Other pairs and the enabled setting are preserved.
 
 Each eligible vanilla precipitation check rolls once. Higher numbers make
 growth rarer. At the default random tick speed of 3 and 20 ticks per second,
-an individual exposed block averages about 11 hours of active rainfall to
-grow moss and another 57 hours for a mossy top. Dry and unloaded time do
+an individual exposed block averages about 4 hours of active rainfall to
+grow moss and another 20 hours for a mossy top. Dry and unloaded time do
 not count. These are averages, not fixed timers.
 
 ## Progressive brick damage
@@ -76,7 +79,7 @@ splashPercent = 10
 chanceMultiplier = 0.5
 ```
 
-Starting in 1.2.13, the multiplier halves both base percentages, including
+Starting in 1.2.12, the multiplier halves both base percentages, including
 custom rates in existing worlds. This applies to every stage, including
 the direct hit that breaks an eroded block. Set `chanceMultiplier = 1.0`
 to use the configured percentages without scaling.
