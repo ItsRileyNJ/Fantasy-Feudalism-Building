@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.fantasyfeudalism.building'
-version = '1.2.15'
+version = '1.2.16'
 base { archivesName = 'fantasy_feudalism' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -20,7 +20,7 @@ configurations {
 }
 
 neoForge {
-    version = '21.1.268'
+    version = '21.1.267'
     addModdingDependenciesTo sourceSets.gameTest
     runs {
         client { client() }
