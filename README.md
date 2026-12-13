@@ -9,7 +9,7 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.17-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.18-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
 `fantasy_feudalism`, so install only one copy.
 
@@ -67,6 +67,11 @@ impact and any additional bricks in the blast's affected block list.
 The direct target is excluded from splash. Explosions cannot destroy eroded bricks.
 Each projectile gets one roll per block per game tick, shared across direct
 and splash damage. A failed roll also counts.
+
+TNT and TNT minecarts use the same 5% splash chance for each supported
+brick in Minecraft's blast list. Each detonation can advance a brick by at
+most one stage. A missed roll leaves it intact, and eroded bricks survive.
+TNT uses no direct-hit roll. Other blocks retain normal blast behavior.
 
 The server config is `config/fantasy_feudalism-server.toml`. A world's
 `serverconfig` directory can override it. The defaults are shown below.

@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.Block;
@@ -22,6 +23,51 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(BuildingMod.MODID)
 @PrefixGameTestTemplate(false)
 public final class BrickDamageTests {
+    @GameTest(template = "empty")
+    public static void tntStages(GameTestHelper h) {
+        var level = h.getLevel();
+        // Keep actual explosions clear of other test structures.
+        var pos = h.absolutePos(new BlockPos(3, 2, 3)).atY(100);
+        var glass = pos.above(2);
+        int splash = BrickDamage.SPLASH.get();
+        double multiplier = BrickDamage.CHANCE_MULTIPLIER.get();
+        try {
+            BrickDamage.CHANCE_MULTIPLIER.set(1.0);
+            level.setBlockAndUpdate(pos, REINFORCED_STONE_BRICKS.get().defaultBlockState());
+            level.setBlockAndUpdate(glass, Blocks.GLASS.defaultBlockState());
+            for (int i = 0; i < 4; i++) {
+                BrickDamage.SPLASH.set(i == 0 ? 0 : 100);
+                var tnt = new PrimedTnt(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, null);
+                tnt.setDeltaMovement(0, 0, 0);
+                tnt.setFuse(1);
+                tnt.tick();
+                Block expected = switch (i) {
+                    case 0 -> REINFORCED_STONE_BRICKS.get();
+                    case 1 -> CRACKED_REINFORCED_STONE_BRICKS.get();
+                    default -> ERODED_REINFORCED_STONE_BRICKS.get();
+                };
+                h.assertTrue(level.getBlockState(pos).is(expected), "Wrong stage after TNT blast " + i);
+                h.assertTrue(level.getBlockState(glass).isAir(), "TNT did not break vanilla glass");
+            }
+            var stairs = MOSSY_GABBRO_BRICK_STAIRS.get().defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.WEST);
+            level.setBlockAndUpdate(pos, stairs);
+            var cart = net.minecraft.world.entity.EntityType.TNT_MINECART.create(level);
+            var blast = new Explosion(level, cart, pos.getX(), pos.getY(), pos.getZ(),
+                    4, false, Explosion.BlockInteraction.DESTROY, List.of(pos, pos, glass));
+            EventHooks.onExplosionDetonate(level, blast, new java.util.ArrayList<>(), 8);
+            h.assertTrue(level.getBlockState(pos).equals(MOSSY_CRACKED_GABBRO_BRICK_STAIRS.get()
+                    .withPropertiesOf(stairs)), "TNT minecart skipped a stage or changed stair properties");
+            h.assertTrue(blast.getToBlow().equals(List.of(glass)), "Incorrect TNT minecart filtering");
+        } finally {
+            BrickDamage.SPLASH.set(splash);
+            BrickDamage.CHANCE_MULTIPLIER.set(multiplier);
+            level.removeBlock(pos, false);
+            level.removeBlock(glass, false);
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void damageDoesNotLoadChunks(GameTestHelper h) {
         var level = h.getLevel();

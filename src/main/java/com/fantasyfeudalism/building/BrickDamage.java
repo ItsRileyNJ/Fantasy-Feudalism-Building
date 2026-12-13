@@ -10,6 +10,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.PrimedTnt;
+import net.minecraft.world.entity.vehicle.MinecartTNT;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -129,7 +131,13 @@ public final class BrickDamage {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void detonate(ExplosionEvent.Detonate event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
-        if (!(event.getExplosion().getDirectSourceEntity() instanceof Projectile projectile) || !supported(projectile)) {
+        var source = event.getExplosion().getDirectSourceEntity();
+        if (source instanceof PrimedTnt || source instanceof MinecartTNT) {
+            // TNT has no direct hit. Use only the vanilla blast list, once per detonation.
+            applySplash(event, level, new Shot(level), true);
+            return;
+        }
+        if (!(source instanceof Projectile projectile) || !supported(projectile)) {
             // Ordinary explosions cannot finish an eroded brick.
             event.getAffectedBlocks().removeIf(pos -> {
                 Block block = loadedState(level, pos).getBlock();
@@ -138,10 +146,13 @@ public final class BrickDamage {
             return;
         }
 
-        Shot shot = shotFor(projectile, level);
+        applySplash(event, level, shotFor(projectile, level), mayDamage(level, projectile));
+    }
+
+    private static void applySplash(ExplosionEvent.Detonate event, ServerLevel level, Shot shot, boolean allowed) {
         BlockPos center = shot.pendingHit;
         shot.pendingHit = null;
-        boolean damage = mayDamage(level, projectile) && event.getExplosion().interactsWithBlocks();
+        boolean damage = allowed && event.getExplosion().interactsWithBlocks();
         double chance = damageChance(false);
         // Always shield masonry from ordinary destruction. Queue only successful rolls
         // so block updates cannot modify the explosion list while it is being filtered.
