@@ -11,6 +11,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.fml.ModList;
@@ -144,6 +145,62 @@ public final class BrickDamageTests {
         });
     }
 
+    private static Block vertical(String path) {
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath(
+                "v_slab_compat", "fantasy_feudalism/" + path + "_vertical_slab")).orElseThrow();
+    }
+
+    @GameTest(template = "empty")
+    public static void verticalReinforcedSlabs(GameTestHelper h) {
+        if (!ModList.get().isLoaded("vertical_slabs_everywhere")) {
+            h.succeed();
+            return;
+        }
+        var plain = vertical("reinforced_stone_brick_slabs");
+        var cracked = vertical("cracked_reinforced_stone_brick_slabs");
+        var eroded = vertical("eroded_reinforced_stone_brick_slabs");
+        var mossy = vertical("mossy_reinforced_stone_brick_slabs");
+        var crackedMossy = vertical("cracked_mossy_reinforced_stone_brick_slabs");
+        var erodedMossy = vertical("eroded_mossy_reinforced_stone_brick_slabs");
+        var mossyTop = vertical("mossy_top_cracked_reinforced_slabs");
+        h.assertFalse(BrickStages.supports(vertical("gabbro_brick_slabs")), "Unrelated vertical slab");
+        var level = h.getLevel();
+        var center = h.absolutePos(new BlockPos(3, 2, 3));
+        var side = center.east();
+        var old = BrickDamage.PROJECTILES.get();
+        int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        try {
+            BrickDamage.PROJECTILES.set(List.of("minecraft:snowball"));
+            BrickDamage.DIRECT.set(100);
+            BrickDamage.SPLASH.set(100);
+            for (var path : List.of(List.of(plain, cracked, eroded), List.of(mossy, crackedMossy, erodedMossy),
+                    List.of(mossyTop, erodedMossy))) {
+                for (var state : path.getFirst().getStateDefinition().getPossibleStates()) {
+                    level.setBlockAndUpdate(center, state);
+                    level.setBlockAndUpdate(side, state);
+                    for (int i = 1; i <= path.size(); i++) {
+                        var shot = new Snowball(net.minecraft.world.entity.EntityType.SNOWBALL, level);
+                        EventHooks.onProjectileImpact(shot, new BlockHitResult(center.getCenter(), Direction.UP, center, false));
+                        var blast = new Explosion(level, shot, center.getX(), center.getY(), center.getZ(),
+                                2, false, Explosion.BlockInteraction.DESTROY, List.of(center, side));
+                        EventHooks.onExplosionDetonate(level, blast, new java.util.ArrayList<>(), 4);
+                        var expected = path.get(Math.min(i, path.size() - 1)).withPropertiesOf(state);
+                        h.assertTrue(level.getBlockState(side).equals(expected) && !blast.getToBlow().contains(side),
+                                "Incorrect vertical splash stage " + i + " for " + state);
+                        var target = i == path.size() ? state.getFluidState().createLegacyBlock() : expected;
+                        h.assertTrue(level.getBlockState(center).equals(target),
+                                "Incorrect vertical direct stage " + i + " for " + state + " got " + level.getBlockState(center));
+                    }
+                }
+            }
+        } finally {
+            BrickDamage.PROJECTILES.set(old);
+            BrickDamage.DIRECT.set(direct);
+            BrickDamage.SPLASH.set(splash);
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void cannonball(GameTestHelper h) {
         if (!ModList.get().isLoaded("supplementaries")) {
@@ -167,6 +224,26 @@ public final class BrickDamageTests {
                 h.assertTrue(level.getBlockState(center).is(CRACKED_REINFORCED_STONE_BRICKS.get()), "Cannon direct hit " + level.getBlockState(center) + " " + ball.position() + " " + BrickDamage.PROJECTILES.get());
                 h.assertTrue(level.getBlockState(center.east()).is(CRACKED_GABBRO_BRICKS.get()), "Cannon splash");
                 ball.discard();
+            }
+            if (ModList.get().isLoaded("vertical_slabs_everywhere")) {
+                level.setBlockAndUpdate(center, vertical("reinforced_stone_brick_slabs").defaultBlockState());
+                level.setBlockAndUpdate(center.east(), vertical("mossy_reinforced_stone_brick_slabs").defaultBlockState());
+                for (int n = 0; n < 3; n++) {
+                    var ball = type.create(level);
+                    ball.setPos(center.getCenter().add(0, 0, -1.5));
+                    ball.setDeltaMovement(0, 0, 2.5);
+                    ball.tick();
+                    ball.discard();
+                    Block expected = switch (n) {
+                        case 0 -> vertical("cracked_reinforced_stone_brick_slabs");
+                        case 1 -> vertical("eroded_reinforced_stone_brick_slabs");
+                        default -> Blocks.AIR;
+                    };
+                    h.assertTrue(level.getBlockState(center).is(expected), "Vertical cannon hit " + n);
+                    h.assertTrue(level.getBlockState(center.east()).is(vertical(n == 0
+                            ? "cracked_mossy_reinforced_stone_brick_slabs"
+                            : "eroded_mossy_reinforced_stone_brick_slabs")), "Vertical cannon splash " + n);
+                }
             }
         } finally {
             BrickDamage.DIRECT.set(direct);

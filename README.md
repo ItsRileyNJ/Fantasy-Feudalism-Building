@@ -9,7 +9,7 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.10-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.11-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
 `fantasy_feudalism`, so install only one copy.
 
@@ -24,6 +24,11 @@ use their cracked patterns with subtle extra fractures. Run
 Only this mod's reinforced stone, Trachyte and Gabbro bricks participate,
 including their mossy variants, stairs, slabs and walls. Raw stone and
 other mods' blocks keep their normal behavior.
+
+Vertical Slabs Everywhere 1.0.1 is optional. Its reinforced vertical slabs
+follow the same damage stages as their horizontal counterparts, including
+mossy and mossy-top finishes. Facing and waterlogging carry over. If a
+required stage is missing, earlier stages in that path are left alone.
 
 A listed projectile has a 25% chance to advance the struck block one stage
 from intact to cracked, cracked to eroded, or eroded to destroyed.

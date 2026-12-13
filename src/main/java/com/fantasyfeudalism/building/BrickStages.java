@@ -4,6 +4,8 @@ import static com.fantasyfeudalism.building.init.BuildingBlocks.*;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -36,6 +38,9 @@ final class BrickStages {
         link(MOSSY_TOP_CRACKED_REINFORCED_SLABS, ERODED_MOSSY_REINFORCED_STONE_BRICK_SLABS);
         NEXT.put(ERODED_MOSSY_REINFORCED_STONE_BRICK_SLABS.get(), null);
         NEXT.put(ERODED_REINFORCED_STONE_BRICK_SLABS.get(), null);
+        registerVertical(REINFORCED_STONE_BRICK_SLABS.get());
+        registerVertical(MOSSY_REINFORCED_STONE_BRICK_SLABS.get());
+        registerVertical(MOSSY_TOP_CRACKED_REINFORCED_SLABS.get());
         // Reinforced wall
         link(REINFORCED_STONE_BRICK_WALL, CRACKED_REINFORCED_STONE_BRICK_WALL);
         link(CRACKED_REINFORCED_STONE_BRICK_WALL, ERODED_REINFORCED_STONE_BRICK_WALL);
@@ -96,6 +101,21 @@ final class BrickStages {
         link(MOSSY_GABBRO_BRICK_WALLS, MOSSY_CRACKED_GABBRO_BRICK_WALLS);
         link(MOSSY_CRACKED_GABBRO_BRICK_WALLS, ERODED_GABBRO_BRICK_WALLS);
         NEXT.put(ERODED_GABBRO_BRICK_WALLS.get(), null);
+    }
+
+    // Vertical Slabs Everywhere 1.0.1 strips only singular "_slab". Our IDs end in "_slabs".
+    // Resolve from the eroded end so a missing variant never becomes a destruction step.
+    private static Block registerVertical(Block source) {
+        Block next = NEXT.get(source);
+        Block target = next == null ? null : registerVertical(next);
+        if (next != null && target == null) return null;
+
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(source);
+        ResourceLocation verticalId = ResourceLocation.fromNamespaceAndPath("v_slab_compat",
+                id.getNamespace() + "/" + id.getPath() + "_vertical_slab");
+        Block vertical = BuiltInRegistries.BLOCK.getOptional(verticalId).orElse(null);
+        if (vertical != null) NEXT.put(vertical, target);
+        return vertical;
     }
 
     private static void link(DeferredBlock<Block> from, DeferredBlock<Block> to) {
