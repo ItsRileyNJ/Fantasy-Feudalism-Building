@@ -27,6 +27,9 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 public final class BrickDamage {
     private static final String CANNONBALL = "supplementaries:cannonball";
     static final ModConfigSpec CONFIG;
+    static final ModConfigSpec.BooleanValue RAIN_ENABLED;
+    static final ModConfigSpec.IntValue MOSS_ODDS;
+    static final ModConfigSpec.IntValue TOP_ODDS;
     static final ModConfigSpec.ConfigValue<List<? extends String>> PROJECTILES;
     static final ModConfigSpec.DoubleValue CHANCE_MULTIPLIER;
     static final ModConfigSpec.IntValue DIRECT;
@@ -44,6 +47,14 @@ public final class BrickDamage {
                 .defineInRange("splashPercent", 10, 0, 100);
         CHANCE_MULTIPLIER = builder.comment("Scales direct and splash chances, including the final direct break. Set to 1.0 for unscaled rates.")
                 .defineInRange("chanceMultiplier", 0.5, 0.0, 1.0);
+        builder.pop();
+        builder.push("rainMoss");
+        RAIN_ENABLED = builder.comment("Allow direct rain to grow moss on exposed bricks.")
+                .define("enabled", true);
+        MOSS_ODDS = builder.comment("One chance in this many vanilla rain checks to become mossy.")
+                .defineInRange("mossOneIn", 200, 1, Integer.MAX_VALUE);
+        TOP_ODDS = builder.comment("One chance in this many vanilla rain checks to grow a mossy top.")
+                .defineInRange("mossyTopOneIn", 1000, 1, Integer.MAX_VALUE);
         builder.pop();
         CONFIG = builder.build();
     }

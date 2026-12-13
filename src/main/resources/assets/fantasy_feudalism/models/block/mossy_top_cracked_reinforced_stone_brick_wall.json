@@ -1,5 +1,5 @@
 {
-  "parent": "block/template_wall_side",
+  "parent": "fantasy_feudalism:block/moss_cap_wall",
   "textures": {
     "wall": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new",
     "particle": "fantasy_feudalism:block/cracked_mossy_reinforced_stone_bricks_new"

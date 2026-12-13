@@ -99,5 +99,21 @@
   "block.fantasy_feudalism.jars_large_group": "Jars Large Group",
   "item.fantasy_feudalism.titanium_hoe": "Titanium Hoe",
   "block.fantasy_feudalism.trachyte_walls": "Trachyte Brick Wall",
-  "block.fantasy_feudalism.mossy_reinforced_stone_brick_wall": "Mossy Reinforced Stone Brick Wall"
+  "block.fantasy_feudalism.mossy_reinforced_stone_brick_wall": "Mossy Reinforced Stone Brick Wall",
+  "block.fantasy_feudalism.mossy_top_reinforced_stone_bricks": "Mossy Top Reinforced Stone Bricks",
+  "block.fantasy_feudalism.mossy_top_reinforced_stone_brick_stairs": "Mossy Top Reinforced Stone Brick Stairs",
+  "block.fantasy_feudalism.mossy_top_eroded_reinforced_stone_bricks": "Mossy Top Eroded Reinforced Stone Bricks",
+  "block.fantasy_feudalism.mossy_top_eroded_reinforced_stone_brick_stairs": "Mossy Top Eroded Reinforced Stone Brick Stairs",
+  "block.fantasy_feudalism.mossy_top_reinforced_stone_brick_slabs": "Mossy Top Reinforced Stone Brick Slab",
+  "block.fantasy_feudalism.mossy_top_eroded_reinforced_stone_brick_slabs": "Mossy Top Eroded Reinforced Stone Brick Slab",
+  "block.fantasy_feudalism.mossy_top_eroded_reinforced_stone_brick_wall": "Mossy Top Eroded Reinforced Stone Brick Wall",
+  "block.fantasy_feudalism.mossy_top_reinforced_stone_brick_wall": "Mossy Top Reinforced Stone Brick Wall",
+  "block.fantasy_feudalism.mossy_top_cracked_trachyte_bricks": "Mossy Top Cracked Trachyte Bricks",
+  "block.fantasy_feudalism.mossy_top_cracked_trachyte_brick_stairs": "Mossy Top Cracked Trachyte Brick Stair",
+  "block.fantasy_feudalism.mossy_top_trachyte_walls": "Mossy Top Trachyte Brick Wall",
+  "block.fantasy_feudalism.mossy_top_cracked_gabbro_bricks": "Mossy Top Cracked Gabbro Bricks",
+  "block.fantasy_feudalism.mossy_top_cracked_gabbro_brick_stairs": "Mossy Top Cracked Gabbro Brick Stair",
+  "block.fantasy_feudalism.mossy_top_cracked_gabbro_brick_slabs": "Mossy Top Cracked Gabbro Brick Slab",
+  "block.fantasy_feudalism.mossy_top_gabbro_brick_walls": "Mossy Top Gabbro Brick Wall",
+  "block.fantasy_feudalism.mossy_top_cracked_gabbro_brick_walls": "Mossy Top Cracked Gabbro Brick Wall"
 }

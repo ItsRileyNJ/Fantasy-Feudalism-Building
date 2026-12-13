@@ -4,7 +4,7 @@ license="Not specified"
 
 [[mods]]
 modId="fantasy_feudalism"
-version="1.2.12"
+version="1.2.13"
 displayName="Fantasy Feudalism"
 displayURL="https://github.com/ItsRileyNJ/Fantasy-Feudalism-Building"
 credits="Created using mod maker MCreator - https://mcreator.net/about"
@@ -24,3 +24,6 @@ authors="Mattie Anne, MCreator"
     versionRange="[1.21.1]"
     ordering="AFTER"
     side="BOTH"
+
+[[mixins]]
+config="fantasy_feudalism.mixins.json"

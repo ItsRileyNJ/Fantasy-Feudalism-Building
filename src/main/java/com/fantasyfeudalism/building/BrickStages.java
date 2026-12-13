@@ -101,6 +101,25 @@ final class BrickStages {
         link(MOSSY_GABBRO_BRICK_WALLS, MOSSY_CRACKED_GABBRO_BRICK_WALLS);
         link(MOSSY_CRACKED_GABBRO_BRICK_WALLS, ERODED_GABBRO_BRICK_WALLS);
         NEXT.put(ERODED_GABBRO_BRICK_WALLS.get(), null);
+        // Moss-covered tops preserve the underlying damage stage.
+        link(MOSSY_TOP_REINFORCED_STONE_BRICKS, MOSSY_TOP_CRACKED_REINFORCED_STONE_BRICKS);
+        link(MOSSY_TOP_REINFORCED_STONE_BRICK_STAIRS, MOSSY_TOP_CRACKED_REINFORCED_STONE_BRICK_STAIRS);
+        NEXT.put(MOSSY_TOP_ERODED_REINFORCED_STONE_BRICKS.get(), null);
+        NEXT.put(MOSSY_TOP_ERODED_REINFORCED_STONE_BRICK_STAIRS.get(), null);
+        link(MOSSY_TOP_REINFORCED_STONE_BRICK_SLABS, MOSSY_TOP_CRACKED_REINFORCED_SLABS);
+        registerVertical(MOSSY_TOP_REINFORCED_STONE_BRICK_SLABS.get());
+        NEXT.put(MOSSY_TOP_ERODED_REINFORCED_STONE_BRICK_SLABS.get(), null);
+        registerVertical(MOSSY_TOP_ERODED_REINFORCED_STONE_BRICK_SLABS.get());
+        NEXT.put(MOSSY_TOP_ERODED_REINFORCED_STONE_BRICK_WALL.get(), null);
+        link(MOSSY_TOP_REINFORCED_STONE_BRICK_WALL, MOSSY_TOP_CRACKED_REINFORCED_STONE_BRICK_WALL);
+        link(MOSSY_TOP_CRACKED_TRACHYTE_BRICKS, ERODED_TRACHYTE_BRICKS);
+        link(MOSSY_TOP_CRACKED_TRACHYTE_BRICK_STAIRS, ERODED_TRACHYTE_BRICK_STAIRS);
+        link(MOSSY_TOP_TRACHYTE_WALLS, CRACKED_TRACHYTE_WALLS);
+        link(MOSSY_TOP_CRACKED_GABBRO_BRICKS, ERODED_GABBRO_BRICKS);
+        link(MOSSY_TOP_CRACKED_GABBRO_BRICK_STAIRS, ERODED_GABBRO_BRICK_STAIRS);
+        link(MOSSY_TOP_CRACKED_GABBRO_BRICK_SLABS, ERODED_GABBRO_BRICK_SLABS);
+        link(MOSSY_TOP_GABBRO_BRICK_WALLS, MOSSY_CRACKED_GABBRO_BRICK_WALLS);
+        link(MOSSY_TOP_CRACKED_GABBRO_BRICK_WALLS, ERODED_GABBRO_BRICK_WALLS);
     }
 
     // Vertical Slabs Everywhere 1.0.1 strips only singular "_slab". Our IDs end in "_slabs".
@@ -110,12 +129,16 @@ final class BrickStages {
         Block target = next == null ? null : registerVertical(next);
         if (next != null && target == null) return null;
 
+        Block vertical = verticalOf(source);
+        if (vertical != null) NEXT.put(vertical, target);
+        return vertical;
+    }
+
+    static Block verticalOf(Block source) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(source);
         ResourceLocation verticalId = ResourceLocation.fromNamespaceAndPath("v_slab_compat",
                 id.getNamespace() + "/" + id.getPath() + "_vertical_slab");
-        Block vertical = BuiltInRegistries.BLOCK.getOptional(verticalId).orElse(null);
-        if (vertical != null) NEXT.put(vertical, target);
-        return vertical;
+        return BuiltInRegistries.BLOCK.getOptional(verticalId).orElse(null);
     }
 
     private static void link(DeferredBlock<Block> from, DeferredBlock<Block> to) {

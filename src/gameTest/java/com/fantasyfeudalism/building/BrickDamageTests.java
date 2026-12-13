@@ -23,6 +23,87 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class BrickDamageTests {
     @GameTest(template = "empty")
+    public static void rainWeathering(GameTestHelper h) {
+        var level = h.getLevel();
+        // Use a column above the test structure so its barrier roof cannot intercept rain.
+        var pos = h.absolutePos(new BlockPos(3, 2, 3)).atY(70);
+        var roof = pos.above(3);
+        var original = level.getBlockState(pos);
+        var cover = level.getBlockState(roof);
+        float rain = level.getRainLevel(1);
+        boolean enabled = BrickDamage.RAIN_ENABLED.get();
+        int first = BrickDamage.MOSS_ODDS.get(), second = BrickDamage.TOP_ODDS.get();
+        try {
+            BrickDamage.MOSS_ODDS.set(1);
+            BrickDamage.TOP_ODDS.set(1);
+            BrickDamage.RAIN_ENABLED.set(true);
+            level.setBlockAndUpdate(pos, REINFORCED_STONE_BRICKS.get().defaultBlockState());
+            level.setRainLevel(0);
+            level.tickPrecipitation(pos);
+            h.assertTrue(level.getBlockState(pos).is(REINFORCED_STONE_BRICKS.get()), "Dry weather");
+            level.setRainLevel(1);
+            h.assertTrue(level.isRainingAt(pos.above()), "Test column needs rain");
+            level.setBlockAndUpdate(roof, Blocks.GLASS.defaultBlockState());
+            level.tickPrecipitation(pos);
+            h.assertTrue(level.getBlockState(pos).is(REINFORCED_STONE_BRICKS.get()), "Glass roof");
+            level.setBlockAndUpdate(roof, cover);
+            BrickDamage.RAIN_ENABLED.set(false);
+            level.tickPrecipitation(pos);
+            h.assertTrue(level.getBlockState(pos).is(REINFORCED_STONE_BRICKS.get()), "Disabled weathering");
+            BrickDamage.RAIN_ENABLED.set(true);
+            level.tickPrecipitation(pos);
+            h.assertTrue(level.getBlockState(pos).is(MOSSY_REINFORCED_BRICK.get()), "First rain stage");
+            level.tickPrecipitation(pos);
+            h.assertTrue(level.getBlockState(pos).is(MOSSY_TOP_REINFORCED_STONE_BRICKS.get()), "Second rain stage");
+            level.tickPrecipitation(pos);
+            h.assertTrue(level.getBlockState(pos).is(MOSSY_TOP_REINFORCED_STONE_BRICKS.get()), "Top must be stable");
+            level.setBlockAndUpdate(pos, Blocks.STONE_BRICKS.defaultBlockState());
+            level.tickPrecipitation(pos);
+            h.assertTrue(level.getBlockState(pos).is(Blocks.STONE_BRICKS), "Vanilla block changed");
+            int paths = 0;
+            for (var entry : REGISTRY.getEntries()) {
+                String id = entry.getId().getPath();
+                if (id.contains("mossy") || !BrickStages.supports(entry.get())) continue;
+                var state = entry.get().defaultBlockState();
+                level.setBlockAndUpdate(pos, state);
+                level.tickPrecipitation(pos);
+                var moss = level.getBlockState(pos);
+                if (moss.is(entry.get())) continue;
+                paths++;
+                String mossId = BuiltInRegistries.BLOCK.getKey(moss.getBlock()).getPath();
+                h.assertTrue(mossId.contains("mossy") && !mossId.contains("top"), "Skipped moss for " + id);
+                level.tickPrecipitation(pos);
+                var top = level.getBlockState(pos);
+                String topId = BuiltInRegistries.BLOCK.getKey(top.getBlock()).getPath();
+                h.assertTrue(topId.startsWith("mossy_top_"), "Missing mossy top for " + id);
+                for (var result : List.of(moss, top)) {
+                    String finish = BuiltInRegistries.BLOCK.getKey(result.getBlock()).getPath();
+                    h.assertTrue(finish.contains("cracked") == id.contains("cracked")
+                            && finish.contains("eroded") == id.contains("eroded"), "Changed damage for " + id);
+                    h.assertTrue(result.getValues().equals(state.getValues()), "Changed shape for " + id);
+                }
+            }
+            h.assertTrue(paths == 26, "Weathered " + paths + " brick variants");
+            if (ModList.get().isLoaded("vertical_slabs_everywhere")) {
+                var slab = vertical("reinforced_stone_brick_slabs").defaultBlockState();
+                level.setBlockAndUpdate(pos, slab);
+                level.tickPrecipitation(pos);
+                level.tickPrecipitation(pos);
+                h.assertTrue(level.getBlockState(pos).equals(vertical("mossy_top_reinforced_stone_brick_slabs")
+                        .withPropertiesOf(slab)), "Vertical slab weathering");
+            }
+        } finally {
+            level.setBlockAndUpdate(roof, cover);
+            level.setBlockAndUpdate(pos, original);
+            level.setRainLevel(rain);
+            BrickDamage.RAIN_ENABLED.set(enabled);
+            BrickDamage.MOSS_ODDS.set(first);
+            BrickDamage.TOP_ODDS.set(second);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void damageRates(GameTestHelper h) {
         int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
         double multiplier = BrickDamage.CHANCE_MULTIPLIER.get();
@@ -71,7 +152,7 @@ public final class BrickDamageTests {
                 h.assertTrue(BrickStages.next(current.getBlock()) == null, "Wrong stage count for " + state);
             }
         }
-        h.assertTrue(checked == 72, "Mapped " + checked + " brick variants");
+        h.assertTrue(checked == 88, "Mapped " + checked + " brick variants");
         h.assertFalse(BrickStages.supports(Blocks.BRICKS), "Vanilla bricks included");
         h.succeed();
     }
