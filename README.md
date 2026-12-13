@@ -9,7 +9,7 @@ Open this directory as a Gradle project in IntelliJ IDEA and set the Gradle JVM 
 | Launch client | `gradlew.bat runClient` | `./gradlew runClient` |
 | Launch server | `gradlew.bat runServer` | `./gradlew runServer` |
 
-The output is `build/libs/fantasy_feudalism-1.2.11-neoforge-1.21.1.jar`.
+The output is `build/libs/fantasy_feudalism-1.2.12-neoforge-1.21.1.jar`.
 Replace the old JAR on the client and server. Both versions use the mod ID
 `fantasy_feudalism`, so install only one copy.
 
@@ -30,12 +30,12 @@ follow the same damage stages as their horizontal counterparts, including
 mossy and mossy-top finishes. Facing and waterlogging carry over. If a
 required stage is missing, earlier stages in that path are left alone.
 
-A listed projectile has a 25% chance to advance the struck block one stage
+A listed projectile has a 12.5% chance to advance the struck block one stage
 from intact to cracked, cracked to eroded, or eroded to destroyed.
 Destruction from a direct hit drops no block. Players can still mine the blocks.
 
 When the projectile causes a block-damaging explosion, each surrounding
-brick rolls independently at 10%. This includes the 26 neighbors of the
+brick rolls independently at 5%. This includes the 26 neighbors of the
 impact and any additional bricks in the blast's affected block list.
 The direct target is excluded from splash. Explosions cannot destroy eroded bricks.
 Each projectile gets one roll per block per game tick, shared across direct
@@ -49,7 +49,13 @@ The server config is `config/fantasy_feudalism-server.toml`. A world's
 projectiles = ["supplementaries:cannonball"]
 directPercent = 25
 splashPercent = 10
+chanceMultiplier = 0.5
 ```
+
+Starting in 1.2.12, the multiplier halves both base percentages, including
+custom rates in existing worlds. This applies to every stage, including
+the direct hit that breaks an eroded block. Set `chanceMultiplier = 1.0`
+to use the configured percentages without scaling.
 
 Add projectile entity IDs to the list, for example
 `["supplementaries:cannonball", "minecraft:arrow"]`. Supplementaries is

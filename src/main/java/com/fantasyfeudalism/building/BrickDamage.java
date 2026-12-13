@@ -28,6 +28,7 @@ public final class BrickDamage {
     private static final String CANNONBALL = "supplementaries:cannonball";
     static final ModConfigSpec CONFIG;
     static final ModConfigSpec.ConfigValue<List<? extends String>> PROJECTILES;
+    static final ModConfigSpec.DoubleValue CHANCE_MULTIPLIER;
     static final ModConfigSpec.IntValue DIRECT;
     static final ModConfigSpec.IntValue SPLASH;
 
@@ -37,10 +38,12 @@ public final class BrickDamage {
         PROJECTILES = builder.comment("Projectile entity IDs, including namespace. An empty list disables projectile damage.")
                 .defineListAllowEmpty("projectiles", List.of(CANNONBALL), () -> CANNONBALL,
                         value -> value instanceof String id && id.contains(":") && ResourceLocation.tryParse(id) != null);
-        DIRECT = builder.comment("Percent chance per direct hit to advance one stage or break an eroded brick.")
+        DIRECT = builder.comment("Base percent chance per direct hit to advance one stage or break an eroded brick.")
                 .defineInRange("directPercent", 25, 0, 100);
-        SPLASH = builder.comment("Percent chance per surrounding brick. Splash stops at eroded.")
+        SPLASH = builder.comment("Base percent chance per surrounding brick. Splash stops at eroded.")
                 .defineInRange("splashPercent", 10, 0, 100);
+        CHANCE_MULTIPLIER = builder.comment("Scales direct and splash chances, including the final direct break. Set to 1.0 for unscaled rates.")
+                .defineInRange("chanceMultiplier", 0.5, 0.0, 1.0);
         builder.pop();
         CONFIG = builder.build();
     }
@@ -123,6 +126,10 @@ public final class BrickDamage {
         for (BlockPos pos : splash) advance(level, shot, pos, false);
     }
 
+    static double damageChance(boolean direct) {
+        return (direct ? DIRECT : SPLASH).getAsInt() * CHANCE_MULTIPLIER.getAsDouble() / 100.0;
+    }
+
     private static void advance(ServerLevel level, Shot shot, BlockPos pos, boolean direct) {
         BlockState state = level.getBlockState(pos);
         if (!BrickStages.supports(state.getBlock())) return;
@@ -130,7 +137,7 @@ public final class BrickDamage {
         if (next == null && !direct) return;
         // A cannonball can report multiple collisions and blasts in one tick. Count misses too.
         if (!shot.rolled.add(pos.immutable())) return;
-        if (level.random.nextInt(100) >= (direct ? DIRECT : SPLASH).get()) return;
+        if (level.random.nextDouble() >= damageChance(direct)) return;
         if (next == null) {
             level.destroyBlock(pos, false);
         } else {

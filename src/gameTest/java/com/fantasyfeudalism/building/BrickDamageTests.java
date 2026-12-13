@@ -23,6 +23,28 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class BrickDamageTests {
     @GameTest(template = "empty")
+    public static void damageRates(GameTestHelper h) {
+        int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        double multiplier = BrickDamage.CHANCE_MULTIPLIER.get();
+        try {
+            BrickDamage.DIRECT.set(BrickDamage.DIRECT.getDefault());
+            BrickDamage.SPLASH.set(BrickDamage.SPLASH.getDefault());
+            BrickDamage.CHANCE_MULTIPLIER.set(BrickDamage.CHANCE_MULTIPLIER.getDefault());
+            h.assertTrue(BrickDamage.damageChance(true) == 0.125, "Expected 12.5% direct damage");
+            h.assertTrue(BrickDamage.damageChance(false) == 0.05, "Expected 5% splash damage");
+            BrickDamage.DIRECT.set(15);
+            BrickDamage.SPLASH.set(0);
+            h.assertTrue(BrickDamage.damageChance(true) == 0.075, "Fractional custom chance lost");
+            h.assertTrue(BrickDamage.damageChance(false) == 0.0, "Disabled splash enabled");
+        } finally {
+            BrickDamage.CHANCE_MULTIPLIER.set(multiplier);
+            BrickDamage.DIRECT.set(direct);
+            BrickDamage.SPLASH.set(splash);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void stageProperties(GameTestHelper h) {
         int checked = 0;
         for (var entry : REGISTRY.getEntries()) {
@@ -62,7 +84,9 @@ public final class BrickDamageTests {
         var vanilla = center.west();
         var old = BrickDamage.PROJECTILES.get();
         int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        double multiplier = BrickDamage.CHANCE_MULTIPLIER.get();
         try {
+            BrickDamage.CHANCE_MULTIPLIER.set(1.0);
             level.setBlockAndUpdate(center, GABBRO_BRICKS.get().defaultBlockState());
             level.setBlockAndUpdate(side, TRACHYTE_BRICKS.get().defaultBlockState());
             level.setBlockAndUpdate(vanilla, Blocks.BRICKS.defaultBlockState());
@@ -93,6 +117,7 @@ public final class BrickDamageTests {
                         && (i == 3 || !blast.getToBlow().contains(center)), "Explosion filtering");
             }
         } finally {
+            BrickDamage.CHANCE_MULTIPLIER.set(multiplier);
             BrickDamage.PROJECTILES.set(old);
             BrickDamage.DIRECT.set(direct);
             BrickDamage.SPLASH.set(splash);
@@ -109,9 +134,11 @@ public final class BrickDamageTests {
         var hit = new BlockHitResult(center.getCenter(), Direction.UP, center, false);
         var old = BrickDamage.PROJECTILES.get();
         int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        double multiplier = BrickDamage.CHANCE_MULTIPLIER.get();
         level.setBlockAndUpdate(center, GABBRO_BRICKS.get().defaultBlockState());
         level.setBlockAndUpdate(side, TRACHYTE_BRICKS.get().defaultBlockState());
         try {
+            BrickDamage.CHANCE_MULTIPLIER.set(1.0);
             BrickDamage.PROJECTILES.set(List.of("minecraft:snowball"));
             for (int i = 0; i < 3; i++) {
                 BrickDamage.DIRECT.set(i == 0 ? 0 : 100);
@@ -126,18 +153,21 @@ public final class BrickDamageTests {
             h.assertTrue(level.getBlockState(center).is(GABBRO_BRICKS.get()), "Retried a failed direct roll");
             h.assertTrue(level.getBlockState(side).is(CRACKED_TRACHYTE_BRICKS.get()), "Repeated splash or direct roll");
         } finally {
+            BrickDamage.CHANCE_MULTIPLIER.set(multiplier);
             BrickDamage.PROJECTILES.set(old);
             BrickDamage.DIRECT.set(direct);
             BrickDamage.SPLASH.set(splash);
         }
         h.runAfterDelay(1, () -> {
             try {
+                BrickDamage.CHANCE_MULTIPLIER.set(1.0);
                 BrickDamage.PROJECTILES.set(List.of("minecraft:snowball"));
                 BrickDamage.DIRECT.set(100);
                 EventHooks.onProjectileImpact(shot, hit);
                 EventHooks.onProjectileImpact(shot, hit);
                 h.assertTrue(level.getBlockState(center).is(CRACKED_GABBRO_BRICKS.get()), "Expected one new roll next tick");
             } finally {
+                BrickDamage.CHANCE_MULTIPLIER.set(multiplier);
                 BrickDamage.PROJECTILES.set(old);
                 BrickDamage.DIRECT.set(direct);
             }
@@ -169,7 +199,9 @@ public final class BrickDamageTests {
         var side = center.east();
         var old = BrickDamage.PROJECTILES.get();
         int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        double multiplier = BrickDamage.CHANCE_MULTIPLIER.get();
         try {
+            BrickDamage.CHANCE_MULTIPLIER.set(1.0);
             BrickDamage.PROJECTILES.set(List.of("minecraft:snowball"));
             BrickDamage.DIRECT.set(100);
             BrickDamage.SPLASH.set(100);
@@ -194,6 +226,7 @@ public final class BrickDamageTests {
                 }
             }
         } finally {
+            BrickDamage.CHANCE_MULTIPLIER.set(multiplier);
             BrickDamage.PROJECTILES.set(old);
             BrickDamage.DIRECT.set(direct);
             BrickDamage.SPLASH.set(splash);
@@ -211,7 +244,9 @@ public final class BrickDamageTests {
         var center = h.absolutePos(new BlockPos(3, 2, 3));
         var type = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse("supplementaries:cannonball")).orElseThrow();
         int direct = BrickDamage.DIRECT.get(), splash = BrickDamage.SPLASH.get();
+        double multiplier = BrickDamage.CHANCE_MULTIPLIER.get();
         try {
+            BrickDamage.CHANCE_MULTIPLIER.set(1.0);
             BrickDamage.DIRECT.set(100);
             BrickDamage.SPLASH.set(100);
             for (int n = 0; n < 20; n++) {
@@ -246,6 +281,7 @@ public final class BrickDamageTests {
                 }
             }
         } finally {
+            BrickDamage.CHANCE_MULTIPLIER.set(multiplier);
             BrickDamage.DIRECT.set(direct);
             BrickDamage.SPLASH.set(splash);
         }
